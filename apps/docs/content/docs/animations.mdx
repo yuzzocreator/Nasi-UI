@@ -1,0 +1,64 @@
+---
+title: Animations
+description: Motion primitives and micro-interactions from @nasiui/animations.
+---
+
+# Animations
+
+The `@nasiui/animations` package provides ready-to-use motion components built on Motion (Framer Motion).
+
+## Installation
+
+```bash
+pnpm add @nasiui/animations motion
+```
+
+## Components
+
+| Component | Description |
+| --- | --- |
+| `FadeIn` | Opacity entrance animation |
+| `SlideUp` | Vertical reveal on scroll |
+| `TextReveal` | Staggered text animation |
+| `Floating` | Subtle hover float effect |
+| `Glow` | Animated glow border |
+
+## Usage
+
+```tsx
+import { FadeIn, TextReveal } from "@nasiui/animations";
+
+export function Hero() {
+  return (
+    <FadeIn>
+      <TextReveal text="Build interfaces that feel alive." />
+    </FadeIn>
+  );
+}
+```
+
+## Reduced motion
+
+All animations respect `prefers-reduced-motion`:
+
+```tsx
+import { useReducedMotion } from "motion/react";
+
+const shouldReduceMotion = useReducedMotion();
+```
+
+When reduced motion is preferred, animations fall back to instant state changes.
+
+## Custom animations
+
+Extend with Motion's `motion` component:
+
+```tsx
+import { motion } from "motion/react";
+
+<motion.div
+  initial={{ opacity: 0, y: 12 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.4 }}
+/>
+```

@@ -1,0 +1,273 @@
+import type { ComponentsConfig } from './config.js'
+
+export type RegistryItemType = 'ui' | 'block' | 'community'
+
+export interface RegistryItem {
+  name: string
+  type: RegistryItemType
+  description: string
+  template: string
+  /** Path relative to project root, supports {alias.ui} placeholders */
+  target: string
+  dependencies: string[]
+  registryDependencies: string[]
+}
+
+const ui = (
+  name: string,
+  deps: string[] = [],
+  registryDeps: string[] = [],
+): Pick<RegistryItem, 'name' | 'description' | 'dependencies' | 'registryDependencies'> => ({
+  name,
+  description: `${name} component`,
+  dependencies: deps,
+  registryDependencies: registryDeps,
+})
+
+export const REGISTRY: Record<string, RegistryItem> = {
+  button: {
+    ...ui('button', ['class-variance-authority', '@radix-ui/react-slot']),
+    type: 'ui',
+    template: 'button.tsx',
+    target: '{alias.ui}/button.tsx',
+  },
+  card: {
+    ...ui('card'),
+    type: 'ui',
+    template: 'card.tsx',
+    target: '{alias.ui}/card.tsx',
+  },
+  input: {
+    ...ui('input'),
+    type: 'ui',
+    template: 'input.tsx',
+    target: '{alias.ui}/input.tsx',
+  },
+  dialog: {
+    ...ui('dialog', ['@radix-ui/react-dialog', 'lucide-react'], ['button']),
+    type: 'ui',
+    template: 'dialog.tsx',
+    target: '{alias.ui}/dialog.tsx',
+  },
+  badge: {
+    ...ui('badge', ['class-variance-authority']),
+    type: 'ui',
+    template: 'badge.tsx',
+    target: '{alias.ui}/badge.tsx',
+  },
+  label: {
+    ...ui('label', ['@radix-ui/react-label', 'class-variance-authority']),
+    type: 'ui',
+    template: 'label.tsx',
+    target: '{alias.ui}/label.tsx',
+  },
+  separator: {
+    ...ui('separator', ['@radix-ui/react-separator']),
+    type: 'ui',
+    template: 'separator.tsx',
+    target: '{alias.ui}/separator.tsx',
+  },
+  skeleton: {
+    ...ui('skeleton'),
+    type: 'ui',
+    template: 'skeleton.tsx',
+    target: '{alias.ui}/skeleton.tsx',
+  },
+  spinner: {
+    ...ui('spinner', ['class-variance-authority']),
+    type: 'ui',
+    template: 'spinner.tsx',
+    target: '{alias.ui}/spinner.tsx',
+  },
+  alert: {
+    ...ui('alert', ['class-variance-authority']),
+    type: 'ui',
+    template: 'alert.tsx',
+    target: '{alias.ui}/alert.tsx',
+  },
+  avatar: {
+    ...ui('avatar', ['@radix-ui/react-avatar']),
+    type: 'ui',
+    template: 'avatar.tsx',
+    target: '{alias.ui}/avatar.tsx',
+  },
+  textarea: {
+    ...ui('textarea'),
+    type: 'ui',
+    template: 'textarea.tsx',
+    target: '{alias.ui}/textarea.tsx',
+  },
+  checkbox: {
+    ...ui('checkbox', ['@radix-ui/react-checkbox', 'lucide-react']),
+    type: 'ui',
+    template: 'checkbox.tsx',
+    target: '{alias.ui}/checkbox.tsx',
+  },
+  switch: {
+    ...ui('switch', ['@radix-ui/react-switch']),
+    type: 'ui',
+    template: 'switch.tsx',
+    target: '{alias.ui}/switch.tsx',
+  },
+  tabs: {
+    ...ui('tabs', ['@radix-ui/react-tabs']),
+    type: 'ui',
+    template: 'tabs.tsx',
+    target: '{alias.ui}/tabs.tsx',
+  },
+  accordion: {
+    ...ui('accordion', ['@radix-ui/react-accordion', 'lucide-react']),
+    type: 'ui',
+    template: 'accordion.tsx',
+    target: '{alias.ui}/accordion.tsx',
+  },
+  tooltip: {
+    ...ui('tooltip', ['@radix-ui/react-tooltip']),
+    type: 'ui',
+    template: 'tooltip.tsx',
+    target: '{alias.ui}/tooltip.tsx',
+  },
+  popover: {
+    ...ui('popover', ['@radix-ui/react-popover']),
+    type: 'ui',
+    template: 'popover.tsx',
+    target: '{alias.ui}/popover.tsx',
+  },
+  'dropdown-menu': {
+    ...ui('dropdown-menu', ['@radix-ui/react-dropdown-menu', 'lucide-react']),
+    type: 'ui',
+    template: 'dropdown-menu.tsx',
+    target: '{alias.ui}/dropdown-menu.tsx',
+  },
+  sheet: {
+    ...ui('sheet', ['@radix-ui/react-dialog', 'lucide-react'], ['button']),
+    type: 'ui',
+    template: 'sheet.tsx',
+    target: '{alias.ui}/sheet.tsx',
+  },
+  table: {
+    ...ui('table'),
+    type: 'ui',
+    template: 'table.tsx',
+    target: '{alias.ui}/table.tsx',
+  },
+  hero: {
+    name: 'hero',
+    type: 'block',
+    description: 'Marketing hero section block',
+    template: 'hero.tsx',
+    target: '{alias.components}/blocks/hero.tsx',
+    dependencies: [],
+    registryDependencies: ['button'],
+  },
+  dashboard: {
+    name: 'dashboard',
+    type: 'block',
+    description: 'Dashboard layout block with sidebar and stats',
+    template: 'dashboard.tsx',
+    target: '{alias.components}/blocks/dashboard.tsx',
+    dependencies: ['lucide-react'],
+    registryDependencies: ['button', 'card', 'badge', 'separator', 'avatar'],
+  },
+  navbar: {
+    name: 'navbar',
+    type: 'block',
+    description: 'Responsive navigation bar block',
+    template: 'navbar.tsx',
+    target: '{alias.components}/blocks/navbar.tsx',
+    dependencies: ['lucide-react'],
+    registryDependencies: ['button'],
+  },
+  sidebar: {
+    name: 'sidebar',
+    type: 'block',
+    description: 'App sidebar navigation block',
+    template: 'sidebar.tsx',
+    target: '{alias.components}/blocks/sidebar.tsx',
+    dependencies: ['lucide-react'],
+    registryDependencies: ['button', 'separator'],
+  },
+  'theme-toggle': {
+    name: 'theme-toggle',
+    type: 'block',
+    description: 'Dark/light theme toggle button',
+    template: 'theme-toggle.tsx',
+    target: '{alias.components}/theme-toggle.tsx',
+    dependencies: ['lucide-react'],
+    registryDependencies: ['button'],
+  },
+  'username/super-card': {
+    name: 'username/super-card',
+    type: 'community',
+    description: 'Community super-card component (example path)',
+    template: 'community/super-card.tsx',
+    target: '{alias.components}/username/super-card.tsx',
+    dependencies: [],
+    registryDependencies: ['card', 'badge', 'button'],
+  },
+}
+
+export const BASE_DEPENDENCIES = ['clsx', 'tailwind-merge', 'class-variance-authority']
+
+export function resolveRegistryName(input: string): string {
+  return input.trim().toLowerCase()
+}
+
+export function getRegistryItem(name: string): RegistryItem | undefined {
+  const key = resolveRegistryName(name)
+  return REGISTRY[key]
+}
+
+export function resolveRegistryDependencies(names: string[]): RegistryItem[] {
+  const resolved = new Map<string, RegistryItem>()
+  const queue = [...names.map(resolveRegistryName)]
+
+  while (queue.length > 0) {
+    const current = queue.shift()!
+    if (resolved.has(current)) continue
+
+    const item = REGISTRY[current]
+    if (!item) continue
+
+    resolved.set(current, item)
+    for (const dep of item.registryDependencies) {
+      if (!resolved.has(dep)) queue.push(dep)
+    }
+  }
+
+  const uiFirst = [...resolved.values()].sort((a, b) => {
+    if (a.type === b.type) return a.name.localeCompare(b.name)
+    if (a.type === 'ui') return -1
+    if (b.type === 'ui') return 1
+    return a.name.localeCompare(b.name)
+  })
+
+  return uiFirst
+}
+
+export function resolveTargetPath(target: string, config: ComponentsConfig): string {
+  return target
+    .replace('{alias.ui}', aliasToPath(config.aliases.ui))
+    .replace('{alias.components}', aliasToPath(config.aliases.components))
+    .replace('{alias.lib}', aliasToPath(config.aliases.lib))
+    .replace('{alias.hooks}', aliasToPath(config.aliases.hooks))
+    .replace('{alias.utils}', aliasToPath(config.aliases.utils))
+}
+
+function aliasToPath(alias: string): string {
+  return alias.replace(/^@\//, '').replace(/^\.\//, '')
+}
+
+export function listRegistryItems(filter?: RegistryItemType): RegistryItem[] {
+  return Object.values(REGISTRY)
+    .filter((item) => (filter ? item.type === filter : true))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export function collectDependencies(items: RegistryItem[]): string[] {
+  const deps = new Set<string>()
+  for (const item of items) {
+    for (const dep of item.dependencies) deps.add(dep)
+  }
+  return [...deps]
+}

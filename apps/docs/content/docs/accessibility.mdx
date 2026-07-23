@@ -1,0 +1,54 @@
+---
+title: Accessibility
+description: Building inclusive interfaces with NasiUI and Radix UI primitives.
+---
+
+# Accessibility
+
+Accessibility is a first-class concern in NasiUI. Components are built on Radix UI primitives that implement WAI-ARIA patterns.
+
+## Principles
+
+1. **Keyboard first** — All interactive components are operable without a mouse.
+2. **Focus visible** — Clear focus rings using `--ring` tokens.
+3. **Screen readers** — Proper roles, labels, and live regions.
+4. **Color contrast** — Semantic tokens meet WCAG AA contrast ratios.
+5. **Motion** — Animations respect `prefers-reduced-motion`.
+
+## Component checklist
+
+When shipping a feature, verify:
+
+- [ ] All form fields have associated `<Label>` elements
+- [ ] Icon-only buttons include `aria-label`
+- [ ] Dialogs trap focus and restore on close
+- [ ] Error messages are linked via `aria-describedby`
+- [ ] Custom colors still meet contrast requirements
+
+## Testing
+
+```bash
+# Install axe for automated checks
+pnpm add -D @axe-core/react
+
+# Manual testing
+# - Tab through the entire flow
+# - Test with VoiceOver / NVDA
+# - Zoom to 200% and verify layout
+```
+
+## Skip links
+
+Add a skip link for keyboard users in app layouts:
+
+```tsx
+<a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4">
+  Skip to content
+</a>
+```
+
+## Resources
+
+- [Radix UI Accessibility](https://www.radix-ui.com/primitives/docs/overview/accessibility)
+- [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)

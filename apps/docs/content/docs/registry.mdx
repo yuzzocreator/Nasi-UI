@@ -1,0 +1,63 @@
+---
+title: Registry
+description: Self-host or customize the NasiUI component registry.
+---
+
+# Registry
+
+The NasiUI registry is a JSON index of components, their files, dependencies, and metadata — similar to shadcn/ui's registry format.
+
+## Default registry
+
+By default, the CLI pulls from the public NasiUI registry. Override with:
+
+```bash
+export NASIUI_REGISTRY=https://your-company.com/r
+nasiui add button
+```
+
+## Build your own
+
+Generate a static registry for self-hosting:
+
+```bash
+nasiui registry build -o public/r
+```
+
+This outputs:
+
+```
+public/r/
+  index.json
+  styles/
+  components/
+    button.json
+    card.json
+    ...
+```
+
+## Registry schema
+
+Each component entry includes:
+
+```json
+{
+  "name": "button",
+  "type": "registry:ui",
+  "files": [{ "path": "ui/button.tsx", "content": "..." }],
+  "dependencies": ["@radix-ui/react-slot"],
+  "registryDependencies": ["utils"]
+}
+```
+
+## Private registries
+
+Enterprise teams can host registries internally and point the CLI to custom URLs:
+
+```bash
+nasiui registry pull button -r https://registry.internal.company/r
+```
+
+<Callout title="Monorepo registry" type="tip">
+  Run `pnpm registry:build` at the monorepo root to rebuild the shared registry package.
+</Callout>

@@ -1,0 +1,58 @@
+---
+title: Best Practices
+description: Patterns and conventions for building maintainable NasiUI applications.
+---
+
+# Best Practices
+
+Guidelines for teams shipping production apps with NasiUI.
+
+## Project structure
+
+```
+src/
+  app/              # Next.js routes
+  components/
+    ui/             # NasiUI primitives (CLI-managed)
+    features/       # Domain-specific compositions
+  lib/              # Utilities and helpers
+  hooks/            # Shared React hooks
+```
+
+Keep CLI-managed files in `components/ui/`. Compose feature components elsewhere.
+
+## Styling
+
+- Use semantic tokens (`bg-background`, `text-muted-foreground`) over raw colors
+- Extend variants with CVA instead of inline class overrides
+- Co-locate component-specific styles in the component file
+
+## Data tables
+
+Combine Table with TanStack Table for sort/filter:
+
+```bash
+pnpm add @tanstack/react-table
+nasiui add table
+```
+
+## Forms
+
+Always use Zod schemas with react-hook-form for type-safe validation. Keep schemas in a shared `schemas/` directory.
+
+## Performance
+
+- Prefer Server Components for static UI
+- Mark interactive leaf nodes with `"use client"`
+- Lazy-load heavy components (charts, editors) with `dynamic()`
+
+## Version control
+
+Commit `components.json` and all `components/ui/*` files. Run `nasiui diff` before upgrading components.
+
+## Code review checklist
+
+- Accessible labels and keyboard support
+- Loading and error states handled
+- Responsive at mobile breakpoints
+- Dark mode verified

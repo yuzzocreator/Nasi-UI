@@ -1,0 +1,43 @@
+---
+title: Input
+description: Text fields with consistent focus and validation states.
+---
+
+# Input
+
+Displays a form input field or a component that looks like an input field.
+
+## Installation
+
+```bash
+nasiui add input
+```
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export function Demo() {
+  return (
+    <div className="grid w-full max-w-sm gap-2">
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" placeholder="you@example.com" />
+    </div>
+  );
+}
+```
+
+## With button
+
+```tsx
+<div className="flex w-full max-w-sm gap-2">
+  <Input placeholder="Search..." />
+  <Button>Search</Button>
+</div>
+```
+
+## States
+
+Inputs support `disabled`, `readOnly`, and native validation attributes. Pair with [Form](/docs/components/form) for schema validation.

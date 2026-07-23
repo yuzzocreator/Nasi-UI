@@ -1,0 +1,73 @@
+# NasiUI Roadmap
+
+An honest look at where NasiUI is today and where it is headed.
+
+## v0.1 — Foundation (shipped)
+
+The initial release establishes the core platform:
+
+- **Monorepo** — pnpm workspaces with apps, packages, examples, and shared tooling
+- **60+ components implemented** — Radix-based React primitives across form, layout, overlay, data, navigation, feedback, marketing, and advanced categories
+- **CLI** (`@nasiui/cli`) — `init`, `add`, and project scaffolding with registry integration
+- **Website** — Marketing site at [nasiui.dev](https://nasiui.dev)
+- **Docs** — Documentation site at [docs.nasiui.dev](https://docs.nasiui.dev)
+- **Playground** — Live component playground for interactive exploration
+- **Registry** — Public component registry API with shadcn-style JSON definitions
+- **Themes** — Design token presets and CSS variable system
+- **Animations** — Motion-powered animation primitives (`@nasiui/animations`)
+- **Templates metadata** — 20+ starter layout definitions in `@nasiui/templates`
+- **AI generator** — Client-side template-matching page builder in `@nasiui/ai`
+- **Component catalog** — 180+ registry entries (implemented + planned) in `packages/ui/src/registry.ts`
+
+## v0.2 — Component expansion (in progress)
+
+- Implement planned catalog components toward **150+ shipped components**
+- Priority areas: Combobox, MultiSelect, DataTable, Resizable, Toaster variants, auth blocks, chat/AI primitives
+- Expand skeleton, loading, and inline feedback patterns
+- Add admin shell, analytics widgets, and calendar views
+- Registry status field (`stable` / `beta` / `planned`) to distinguish catalog from shipped
+
+## v0.3 — Documentation depth
+
+- **Fumadocs full migration** — Rich MDX docs with live previews, props tables, and copy-paste examples
+- Component anatomy and composition guides
+- Theming and customization deep-dives
+- Migration guides from shadcn/ui and other libraries
+- Changelog and release notes per component
+
+## v0.4 — AI builder (real LLM)
+
+- Replace template-matching with **real LLM-powered generation**
+- Prompt-to-page with component-aware context from the registry
+- Streaming UI assembly with `@nasiui/ai` server integration
+- Design system-aware output (tokens, spacing, accessibility)
+- Export to Next.js project files
+
+## v0.5 — Community registry
+
+- **Community registry publish** — Submit and share custom components
+- Namespace support (`@author/component`)
+- Registry validation and schema versioning
+- CLI support for community sources (`nasiui add @community/button`)
+- Registry browser UI on [registry.nasiui.dev](https://registry.nasiui.dev)
+
+## v0.6 — Developer tooling
+
+- **VS Code extension** — Snippets, add-component command, docs shortcut (stub at `packages/vscode-extension`)
+- **VS Code Marketplace publish**
+- Figma kit and design tokens sync
+- Storybook / Ladle integration option
+- Component usage analytics (opt-in)
+
+## v1.0 — Production ready
+
+- Stable API with semver guarantees
+- 150+ implemented, tested, and documented components
+- Full accessibility audit (WCAG 2.1 AA)
+- Performance benchmarks and bundle size budgets
+- Enterprise support and SLA options (TBD)
+- Long-term maintenance and LTS policy
+
+## How to contribute
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Pick a `planned` component from the registry, open an issue, and submit a PR. Planned entries are catalog-only until implemented and marked `stable`.

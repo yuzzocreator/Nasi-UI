@@ -1,0 +1,50 @@
+---
+title: AI Builder
+description: Generate NasiUI interfaces from natural language prompts.
+---
+
+# AI Builder
+
+The NasiUI AI Builder turns prompts into copy-paste-ready React components using your design tokens and registry.
+
+## Getting started
+
+1. Open the AI Builder from the NasiUI website or run locally:
+
+```bash
+pnpm dev:website
+# Navigate to /ai
+```
+
+2. Describe the interface you want:
+
+> "A pricing section with three tiers, highlight the Pro plan, use NasiUI cards and badges."
+
+3. Review, refine, and copy the generated code into your project.
+
+## How it works
+
+The AI Builder:
+
+- Reads your `components.json` configuration
+- Uses the NasiUI registry for valid component APIs
+- Applies your active theme tokens
+- Outputs TypeScript + Tailwind code you own
+
+## Best prompts
+
+Include layout, components, and tone:
+
+- **Layout**: "Two-column hero with image on the right"
+- **Components**: "Use Card, Badge, and Button"
+- **Tone**: "Minimal SaaS, dark mode friendly"
+
+## Limitations
+
+- Generated code should be reviewed before production use
+- Complex state logic may need manual refinement
+- Always run `nasiui doctor` after importing generated files
+
+<Callout title="Privacy" type="info">
+  Self-hosted AI Builder can run against local models. Cloud mode sends prompts to configured inference endpoints only.
+</Callout>

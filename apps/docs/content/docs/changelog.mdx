@@ -1,0 +1,56 @@
+---
+title: Changelog
+description: Release history and notable changes for NasiUI.
+---
+
+# Changelog
+
+All notable changes to NasiUI are documented here.
+
+## [0.1.0] - 2026-07-23
+
+### Added
+
+- Initial public release of `@nasiui/ui` component library
+- Tailwind CSS v4 support with OKLCH design tokens
+- React 19 and Next.js 15 App Router compatibility
+- CLI commands: `init`, `add`, `diff`, `migrate`, `registry`, `theme`, `template`, `doctor`, `info`
+- Documentation site at `@nasiui/docs`
+- Interactive playground at `@nasiui/playground`
+- Theme presets: default, ocean, midnight, sand, forest
+- Animation package `@nasiui/animations`
+- 50+ components including Sidebar, Command, Data Table, Chart
+
+### Changed
+
+- Migrated build pipeline to tsup for all packages
+- Standardized on pnpm workspaces with Turborepo
+
+### Fixed
+
+- Focus ring visibility in dark mode
+- Sidebar mobile sheet z-index stacking
+- Form message announcement for screen readers
+
+---
+
+## [0.0.1] - 2026-06-01
+
+### Added
+
+- Private alpha with Button, Input, Card, and Dialog
+- Initial registry schema
+- Monorepo scaffolding
+
+---
+
+## Upgrade policy
+
+- **Patch** releases: safe to upgrade immediately
+- **Minor** releases: may add components or tokens; run `nasiui doctor`
+- **Major** releases: run `nasiui migrate` and review this changelog
+
+```bash
+pnpm update @nasiui/ui @nasiui/themes @nasiui/animations
+nasiui migrate
+```

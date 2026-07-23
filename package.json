@@ -1,0 +1,37 @@
+{
+  "name": "nasiui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NasiUI — The next generation open-source UI framework for React and Next.js",
+  "license": "MIT",
+  "author": "NasiUI",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "dev:website": "turbo run dev --filter=@nasiui/website",
+    "dev:docs": "turbo run dev --filter=@nasiui/docs",
+    "dev:playground": "turbo run dev --filter=@nasiui/playground",
+    "dev:registry": "turbo run dev --filter=@nasiui/registry",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "clean": "turbo run clean && rimraf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json,css}\"",
+    "registry:build": "turbo run build --filter=@nasiui/registry",
+    "cli": "pnpm --filter @nasiui/cli start"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2"
+  }
+}

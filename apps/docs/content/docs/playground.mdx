@@ -1,0 +1,49 @@
+---
+title: Playground
+description: Experiment with NasiUI components in a live browser editor.
+---
+
+# Playground
+
+The NasiUI Playground is an online editor for prototyping components without setting up a local project.
+
+## Launch locally
+
+```bash
+pnpm dev:playground
+```
+
+Open [http://localhost:3002](http://localhost:3002).
+
+## Features
+
+| Feature | Description |
+| --- | --- |
+| **Live preview** | See changes instantly as you edit |
+| **Presets** | Button, Card, Hero, Pricing, Login form |
+| **Theme switcher** | Toggle light/dark mode |
+| **Copy code** | One-click clipboard copy |
+| **Export** | Download as `.tsx` file |
+| **Share link** | Encode editor state in the URL |
+
+## Share links
+
+Click **Share** to copy a URL with your code and theme encoded in the query string. Anyone with the link sees the same editor state.
+
+Example:
+
+```
+http://localhost:3002?preset=hero&theme=dark&code=...
+```
+
+## Workflow
+
+1. Pick a preset or start from blank
+2. Edit the component code in the editor panel
+3. Preview updates in real time
+4. Copy or export when satisfied
+5. Paste into your NasiUI project
+
+<Callout title="Self-contained" type="tip">
+  The playground ships its own UI primitives so it runs independently of workspace packages.
+</Callout>

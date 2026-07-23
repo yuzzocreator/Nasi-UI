@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+:root {
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.145 0.015 260);
+  --muted: oklch(0.955 0.008 260);
+  --muted-foreground: oklch(0.48 0.02 260);
+  --border: oklch(0.91 0.012 260);
+  --input: oklch(0.91 0.012 260);
+  --ring: oklch(0.58 0.19 255);
+  --primary: oklch(0.58 0.19 255);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.008 260);
+  --secondary-foreground: oklch(0.22 0.015 260);
+  --accent: oklch(0.955 0.012 255);
+  --accent-foreground: oklch(0.22 0.015 260);
+  --card: oklch(0.995 0.002 260);
+  --card-foreground: oklch(0.145 0.015 260);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --hero-glow: oklch(0.58 0.19 255 / 0.35);
+  --hero-glow-secondary: oklch(0.52 0.14 230 / 0.25);
+  --grain-opacity: 0.04;
+}
+
+.dark {
+  --background: oklch(0.11 0.015 260);
+  --foreground: oklch(0.96 0.005 260);
+  --muted: oklch(0.17 0.015 260);
+  --muted-foreground: oklch(0.62 0.02 260);
+  --border: oklch(0.22 0.015 260);
+  --input: oklch(0.22 0.015 260);
+  --ring: oklch(0.68 0.17 255);
+  --primary: oklch(0.68 0.17 255);
+  --primary-foreground: oklch(0.12 0.015 260);
+  --secondary: oklch(0.17 0.015 260);
+  --secondary-foreground: oklch(0.92 0.005 260);
+  --accent: oklch(0.19 0.02 255);
+  --accent-foreground: oklch(0.92 0.005 260);
+  --card: oklch(0.14 0.015 260);
+  --card-foreground: oklch(0.96 0.005 260);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --hero-glow: oklch(0.58 0.19 255 / 0.45);
+  --hero-glow-secondary: oklch(0.48 0.14 230 / 0.35);
+  --grain-opacity: 0.06;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: oklch(0.58 0.19 255 / 0.25);
+}
+
+.mesh-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, var(--hero-glow), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, var(--hero-glow-secondary), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 10% 20%, oklch(0.45 0.1 240 / 0.15), transparent 55%),
+    var(--background);
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+.glow-border {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 0 40px -12px var(--hero-glow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--foreground) 0%, oklch(0.68 0.17 255) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.68 0.17 255 / 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}

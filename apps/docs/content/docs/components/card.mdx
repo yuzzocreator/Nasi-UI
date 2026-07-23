@@ -1,0 +1,57 @@
+---
+title: Card
+description: Surface content in structured, elevated containers.
+---
+
+# Card
+
+Flexible container for grouping related content and actions.
+
+## Installation
+
+```bash
+nasiui add card
+```
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export function Demo() {
+  return (
+    <Card className="w-[380px]">
+      <CardHeader>
+        <CardTitle>Create project</CardTitle>
+        <CardDescription>Deploy your new project in one click.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground">
+          Cards compose headers, content, and footers for consistent layout rhythm.
+        </p>
+      </CardContent>
+      <CardFooter className="justify-between">
+        <Button variant="outline">Cancel</Button>
+        <Button>Deploy</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+## Anatomy
+
+- `Card` — Root container with border and shadow
+- `CardHeader` — Title area with spacing
+- `CardTitle` — Primary heading
+- `CardDescription` — Supporting text
+- `CardContent` — Main body
+- `CardFooter` — Actions row

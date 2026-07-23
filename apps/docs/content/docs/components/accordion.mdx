@@ -1,0 +1,51 @@
+---
+title: Accordion
+description: Vertically stacked expandable sections for FAQs and dense content.
+---
+
+# Accordion
+
+A vertically stacked set of interactive headings that reveal associated content sections.
+
+## Installation
+
+```bash
+nasiui add accordion
+```
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+export function Demo() {
+  return (
+    <Accordion type="single" collapsible className="w-full max-w-md">
+      <AccordionItem value="item-1">
+        <AccordionTrigger>Is NasiUI free to use?</AccordionTrigger>
+        <AccordionContent>
+          Yes. NasiUI is open source under the MIT license.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="item-2">
+        <AccordionTrigger>Can I customize components?</AccordionTrigger>
+        <AccordionContent>
+          Absolutely. Components are copied into your codebase for full control.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+## Props
+
+| Prop | Description |
+| --- | --- |
+| `type` | `"single"` or `"multiple"` |
+| `collapsible` | Allow closing all items (single mode) |

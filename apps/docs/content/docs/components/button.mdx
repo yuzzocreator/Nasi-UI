@@ -1,0 +1,56 @@
+---
+title: Button
+description: Trigger actions with accessible, composable button variants.
+---
+
+# Button
+
+Displays a button or a component that looks like a button.
+
+## Installation
+
+```bash
+nasiui add button
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Demo() {
+  return (
+    <div className="flex gap-2">
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
+    </div>
+  );
+}
+```
+
+## Variants
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `default` |
+| `size` | `default`, `sm`, `lg`, `icon` | `default` |
+| `asChild` | `boolean` | `false` |
+
+## With icon
+
+```tsx
+import { Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+<Button>
+  <Mail />
+  Login with Email
+</Button>
+```
+
+## Accessibility
+
+Buttons are focusable, support `disabled` state, and work with keyboard activation. Use `asChild` to render as a link while preserving button styling.

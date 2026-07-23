@@ -1,0 +1,76 @@
+---
+title: Migration Guide
+description: Upgrade between NasiUI versions with codemods and manual steps.
+---
+
+# Migration Guide
+
+This guide covers upgrading NasiUI across major and minor releases.
+
+## Automated migration
+
+```bash
+nasiui migrate --from 0.0.x --to 0.1.0
+```
+
+Use `--dry-run` to preview changes:
+
+```bash
+nasiui migrate --dry-run
+```
+
+## v0.0.x → v0.1.0
+
+### Tailwind v4
+
+NasiUI 0.1.0 requires Tailwind CSS v4:
+
+1. Update PostCSS config:
+
+```js
+export default {
+  plugins: { "@tailwindcss/postcss": {} },
+};
+```
+
+2. Replace `@tailwind` directives with `@import "tailwindcss"`.
+
+3. Move theme config to CSS `@theme` blocks.
+
+### React 19
+
+Update peer dependencies:
+
+```bash
+pnpm add react@19 react-dom@19
+pnpm add -D @types/react@19 @types/react-dom@19
+```
+
+### Component updates
+
+Re-add modified components:
+
+```bash
+nasiui diff button
+nasiui add button -o
+```
+
+## Manual breaking changes
+
+| Change | Action |
+| --- | --- |
+| `cn` import path | Move from `@/lib/utils` (unchanged) |
+| Toast API | Replace `toast()` import with `useToast` hook |
+| Sidebar cookie | New `SIDEBAR_COOKIE_NAME` constant |
+
+## Verify after migration
+
+```bash
+nasiui doctor
+pnpm typecheck
+pnpm build
+```
+
+<Callout title="Need help?" type="warning">
+  Open a GitHub issue with your `nasiui info` output if migration fails.
+</Callout>

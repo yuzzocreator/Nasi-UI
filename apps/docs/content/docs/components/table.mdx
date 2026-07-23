@@ -1,0 +1,59 @@
+---
+title: Table
+description: Display tabular data with sorting, selection, and responsive layouts.
+---
+
+# Table
+
+Responsive table primitives for data-dense interfaces.
+
+## Installation
+
+```bash
+nasiui add table
+```
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const invoices = [
+  { id: "INV001", status: "Paid", amount: "$250.00" },
+  { id: "INV002", status: "Pending", amount: "$150.00" },
+];
+
+export function Demo() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((invoice) => (
+          <TableRow key={invoice.id}>
+            <TableCell className="font-medium">{invoice.id}</TableCell>
+            <TableCell>{invoice.status}</TableCell>
+            <TableCell className="text-right">{invoice.amount}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Data Table
+
+For advanced features like sorting and filtering, combine Table with `@tanstack/react-table`. See the Data Table recipe in [Best Practices](/docs/best-practices).

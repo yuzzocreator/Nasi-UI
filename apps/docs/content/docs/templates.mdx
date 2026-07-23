@@ -1,0 +1,46 @@
+---
+title: Templates
+description: Full-page templates to jumpstart dashboards, marketing sites, and auth flows.
+---
+
+# Templates
+
+NasiUI templates are production-ready page layouts you can scaffold with the CLI.
+
+## Available templates
+
+| Template | Use case |
+| --- | --- |
+| `dashboard` | Analytics app with sidebar and charts |
+| `marketing` | Landing page with hero, features, pricing |
+| `auth` | Sign in, sign up, and password reset |
+| `settings` | Profile and account management |
+| `pricing` | Tier comparison tables |
+| `blog` | Article listing and detail pages |
+
+## Scaffold a template
+
+```bash
+nasiui template dashboard --path src/app/(dashboard)
+nasiui template marketing --path src/app/(marketing)
+nasiui template auth --path src/app/(auth)
+```
+
+## What's included
+
+Each template ships with:
+
+- Responsive layout shell
+- NasiUI components pre-wired
+- Sensible placeholder content
+- Dark mode support
+- Accessible navigation patterns
+
+## Customization
+
+Templates are copied into your project — rename routes, swap components, and adjust copy freely. They are starting points, not locked themes.
+
+```bash
+nasiui template pricing
+# Edit src/app/pricing/page.tsx
+```

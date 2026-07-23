@@ -1,0 +1,202 @@
+---
+title: CLI
+description: Reference for all NasiUI CLI commands, flags, and common workflows.
+---
+
+# CLI
+
+The NasiUI CLI scaffolds projects, adds components, manages the registry, and helps you migrate between versions.
+
+## Installation
+
+Run commands with your package manager — no global install required:
+
+```bash
+pnpm dlx nasiui@latest <command>
+npx nasiui@latest <command>
+```
+
+## Commands
+
+### `init`
+
+Initialize NasiUI in a new or existing project.
+
+```bash
+nasiui init [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `-y, --yes` | Skip prompts and use defaults |
+| `-c, --cwd <path>` | Working directory |
+| `-t, --template <name>` | Starter template (`default`, `dashboard`, `marketing`) |
+
+Creates `components.json`, updates `tailwind` config, and installs base utilities.
+
+---
+
+### `add`
+
+Add one or more components to your project.
+
+```bash
+nasiui add [components...] [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `-o, --overwrite` | Overwrite existing files |
+| `-p, --path <path>` | Custom destination path |
+| `-a, --all` | Add all available components |
+
+Examples:
+
+```bash
+nasiui add button
+nasiui add card dialog input tabs
+nasiui add --all
+```
+
+---
+
+### `diff`
+
+Show changes between your local component and the latest registry version.
+
+```bash
+nasiui diff <component> [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `--json` | Output as JSON |
+
+```bash
+nasiui diff button
+```
+
+---
+
+### `migrate`
+
+Run codemods and config migrations between NasiUI versions.
+
+```bash
+nasiui migrate [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `--from <version>` | Source version |
+| `--to <version>` | Target version (default: latest) |
+| `--dry-run` | Preview changes without writing |
+
+---
+
+### `registry build`
+
+Build the component registry for self-hosting or private deployments.
+
+```bash
+nasiui registry build [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `-o, --output <dir>` | Output directory (default: `./public/r`) |
+
+---
+
+### `registry pull`
+
+Pull components from a custom registry URL.
+
+```bash
+nasiui registry pull <component> [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `-r, --registry <url>` | Registry base URL |
+
+---
+
+### `theme`
+
+Apply or generate theme presets.
+
+```bash
+nasiui theme [preset] [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `-l, --list` | List available presets |
+| `-o, --output <file>` | Write CSS variables to file |
+
+```bash
+nasiui theme ocean
+nasiui theme --list
+```
+
+---
+
+### `template`
+
+Scaffold a full page template.
+
+```bash
+nasiui template <name> [options]
+```
+
+Available templates: `dashboard`, `marketing`, `auth`, `settings`, `pricing`.
+
+```bash
+nasiui template dashboard --path src/app/dashboard
+```
+
+---
+
+### `doctor`
+
+Diagnose common setup issues.
+
+```bash
+nasiui doctor [options]
+```
+
+Checks Tailwind config, path aliases, React version, and missing peer dependencies.
+
+---
+
+### `info`
+
+Print environment and project configuration.
+
+```bash
+nasiui info
+```
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `NASIUI_REGISTRY` | Override default registry URL |
+| `NASIUI_CONFIG` | Path to custom `components.json` |
+
+## Common workflows
+
+```bash
+# Bootstrap a new app
+nasiui init -y
+nasiui add button card input form
+nasiui theme default
+
+# Upgrade components
+nasiui diff button
+nasiui add button -o
+
+# Self-hosted registry
+nasiui registry build -o public/r
+```

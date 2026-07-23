@@ -1,0 +1,87 @@
+---
+title: Installation
+description: Add NasiUI to a new or existing Next.js project in minutes.
+---
+
+# Installation
+
+NasiUI works with Next.js 15+, React 19, and Tailwind CSS v4.
+
+## Prerequisites
+
+- Node.js 20+
+- pnpm 9+ (recommended) or npm/yarn
+- A Next.js App Router project
+
+## Quick start
+
+<Steps>
+  <Step title="Initialize your project">
+    Run the NasiUI CLI to scaffold configuration, globals, and your first components.
+
+    ```bash
+    pnpm dlx nasiui@latest init
+    ```
+  </Step>
+  <Step title="Add components">
+    Install individual components into your project.
+
+    ```bash
+    pnpm dlx nasiui@latest add button card dialog
+    ```
+  </Step>
+  <Step title="Import and use">
+    Components are copied to your `components/ui` directory.
+
+    ```tsx
+    import { Button } from "@/components/ui/button";
+
+    export default function Page() {
+      return <Button>Get started</Button>;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Manual setup
+
+If you prefer manual installation:
+
+```bash
+pnpm add @nasiui/ui @nasiui/utils class-variance-authority clsx tailwind-merge lucide-react
+```
+
+Add NasiUI styles to your global CSS:
+
+```css
+@import "@nasiui/ui/styles.css";
+@import "tailwindcss";
+```
+
+Configure path aliases in `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+## Monorepo setup
+
+For Turborepo or pnpm workspaces, add NasiUI packages as workspace dependencies:
+
+```json
+{
+  "dependencies": {
+    "@nasiui/ui": "workspace:*"
+  }
+}
+```
+
+<Callout title="Tailwind v4" type="info">
+  NasiUI uses Tailwind CSS v4 with the PostCSS plugin. Ensure your `postcss.config.mjs` includes `@tailwindcss/postcss`.
+</Callout>

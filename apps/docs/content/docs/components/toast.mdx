@@ -1,0 +1,63 @@
+---
+title: Toast
+description: Non-blocking notifications that stack gracefully.
+---
+
+# Toast
+
+Ephemeral notifications for success, error, and info messages.
+
+## Installation
+
+```bash
+nasiui add toast
+```
+
+## Usage
+
+Add the `Toaster` provider to your root layout:
+
+```tsx
+import { Toaster } from "@/components/ui/toaster";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
+```
+
+Trigger toasts from any client component:
+
+```tsx
+"use client";
+
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+
+export function Demo() {
+  const { toast } = useToast();
+
+  return (
+    <Button
+      onClick={() =>
+        toast({
+          title: "Scheduled",
+          description: "Your meeting was added to the calendar.",
+        })
+      }
+    >
+      Show toast
+    </Button>
+  );
+}
+```
+
+## Variants
+
+Use `variant: "destructive"` for error states. Toasts auto-dismiss and support action buttons.

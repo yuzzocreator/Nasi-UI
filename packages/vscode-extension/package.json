@@ -1,0 +1,63 @@
+{
+  "name": "nasiui",
+  "displayName": "NasiUI",
+  "description": "Snippets and commands for the NasiUI React component library",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "nasiui",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/nasiui.json"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/nasiui.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nasiui.addComponent",
+        "title": "NasiUI: Add Component"
+      },
+      {
+        "command": "nasiui.openDocs",
+        "title": "NasiUI: Open Docs"
+      }
+    ],
+    "configuration": {
+      "title": "NasiUI",
+      "properties": {
+        "nasiui.registryUrl": {
+          "type": "string",
+          "default": "https://registry.nasiui.dev",
+          "description": "Base URL for the NasiUI component registry API."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "typecheck": "tsc -p ./ --noEmit",
+    "clean": "rimraf out"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.8.2"
+  }
+}
