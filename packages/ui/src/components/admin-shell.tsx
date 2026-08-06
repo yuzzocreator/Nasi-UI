@@ -77,7 +77,7 @@ export function AdminShell({
         </Sidebar>
 
         <SidebarInset>
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-30 flex h-14 items-center gap-4 border-b px-4 backdrop-blur">
             <SidebarTrigger />
             <div className="flex flex-1 items-center gap-4">
               {breadcrumbs.length > 0 ? (
@@ -103,7 +103,7 @@ export function AdminShell({
             </div>
             {showSearch && (
               <div className="relative hidden max-w-xs flex-1 md:block">
-                <Search className="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
                 <Input placeholder="Search…" className="pl-8" />
               </div>
             )}

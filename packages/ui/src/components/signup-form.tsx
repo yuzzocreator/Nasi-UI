@@ -82,9 +82,9 @@ export function SignupForm({
         </form>
       </CardContent>
       {onSignIn && (
-        <CardFooter className="justify-center text-sm text-muted-foreground">
+        <CardFooter className="text-muted-foreground justify-center text-sm">
           Already have an account?{' '}
-          <button type="button" className="ml-1 text-primary hover:underline" onClick={onSignIn}>
+          <button type="button" className="text-primary ml-1 hover:underline" onClick={onSignIn}>
             Sign in
           </button>
         </CardFooter>

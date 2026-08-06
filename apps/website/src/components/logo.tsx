@@ -18,7 +18,14 @@ export function Logo({ className, showWordmark = true, size = 28 }: LogoProps) {
       className="shrink-0"
     >
       <defs>
-        <linearGradient id="nasi-logo-gradient" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="nasi-logo-gradient"
+          x1="4"
+          y1="4"
+          x2="28"
+          y2="28"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop stopColor="#3B82F6" />
           <stop offset="1" stopColor="#6366F1" />
         </linearGradient>

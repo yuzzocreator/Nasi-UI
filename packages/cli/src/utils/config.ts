@@ -36,10 +36,7 @@ export async function loadConfig(cwd: string): Promise<ComponentsConfig> {
   const configPath = getConfigPath(cwd)
 
   if (!existsSync(configPath)) {
-    throw new CLIError(
-      `${CONFIG_FILENAME} not found.`,
-      `Run ${pc('nasiui init')} to create one.`,
-    )
+    throw new CLIError(`${CONFIG_FILENAME} not found.`, `Run ${pc('nasiui init')} to create one.`)
   }
 
   const raw = await readFile(configPath, 'utf8')

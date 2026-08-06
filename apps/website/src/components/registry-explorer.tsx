@@ -1,34 +1,34 @@
-"use client";
+'use client'
 
-import { Copy, Search } from "lucide-react";
-import { useMemo, useState } from "react";
-import { registryItems, registryTypes } from "@/lib/data/registry";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { Copy, Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { registryItems, registryTypes } from '@/lib/data/registry'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 
 export function RegistryExplorer() {
-  const [search, setSearch] = useState("");
-  const [type, setType] = useState<string>("All");
+  const [search, setSearch] = useState('')
+  const [type, setType] = useState<string>('All')
 
   const filtered = useMemo(() => {
     return registryItems.filter((item) => {
       const matchesSearch =
-        search === "" ||
+        search === '' ||
         item.name.toLowerCase().includes(search.toLowerCase()) ||
-        item.description.toLowerCase().includes(search.toLowerCase());
-      const matchesType = type === "All" || item.type === type;
-      return matchesSearch && matchesType;
-    });
-  }, [search, type]);
+        item.description.toLowerCase().includes(search.toLowerCase())
+      const matchesType = type === 'All' || item.type === type
+      return matchesSearch && matchesType
+    })
+  }, [search, type])
 
   return (
     <>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder="Search registry..."
             value={search}
@@ -42,10 +42,10 @@ export function RegistryExplorer() {
               key={t}
               onClick={() => setType(t)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm capitalize transition-colors",
+                'rounded-md px-3 py-1.5 text-sm capitalize transition-colors',
                 type === t
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
               {t}
@@ -66,8 +66,8 @@ export function RegistryExplorer() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
-                <div className="text-xs text-muted-foreground">
-                  {item.files} file{item.files > 1 ? "s" : ""}
+                <div className="text-muted-foreground text-xs">
+                  {item.files} file{item.files > 1 ? 's' : ''}
                   {item.dependencies.length > 0 && <> · {item.dependencies.length} deps</>}
                 </div>
                 <Button
@@ -84,5 +84,5 @@ export function RegistryExplorer() {
         ))}
       </div>
     </>
-  );
+  )
 }

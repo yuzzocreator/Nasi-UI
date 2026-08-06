@@ -37,14 +37,10 @@ export function GlowEffect({
         )}
         aria-hidden
         animate={
-          pulse && !reduced
-            ? { opacity: [0.4, 0.8, 0.4], scale: [0.98, 1.02, 0.98] }
-            : undefined
+          pulse && !reduced ? { opacity: [0.4, 0.8, 0.4], scale: [0.98, 1.02, 0.98] } : undefined
         }
         transition={
-          pulse && !reduced
-            ? { duration: 3, repeat: Infinity, ease: 'easeInOut' }
-            : undefined
+          pulse && !reduced ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : undefined
         }
         {...props}
       />

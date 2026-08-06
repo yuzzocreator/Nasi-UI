@@ -24,7 +24,7 @@ function Hero({
   return (
     <section
       className={cn(
-        'relative overflow-hidden rounded-3xl border bg-gradient-to-b from-primary/5 to-background px-6 py-16 md:px-12 md:py-24',
+        'from-primary/5 to-background relative overflow-hidden rounded-3xl border bg-gradient-to-b px-6 py-16 md:px-12 md:py-24',
         className,
       )}
       {...props}
@@ -32,11 +32,11 @@ function Hero({
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
         <div className="space-y-6">
           {eyebrow ? (
-            <p className="text-sm font-medium uppercase tracking-wider text-primary">{eyebrow}</p>
+            <p className="text-primary text-sm font-medium tracking-wider uppercase">{eyebrow}</p>
           ) : null}
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{title}</h1>
           {description ? (
-            <p className="max-w-xl text-lg text-muted-foreground">{description}</p>
+            <p className="text-muted-foreground max-w-xl text-lg">{description}</p>
           ) : null}
           {(primaryAction || secondaryAction) && (
             <div className="flex flex-wrap gap-3">

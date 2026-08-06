@@ -67,7 +67,7 @@ export function MultiSelect({
                     {opt.label}
                     <button
                       type="button"
-                      className="rounded-full hover:bg-muted"
+                      className="hover:bg-muted rounded-full"
                       onClick={(e) => remove(opt.value, e)}
                       aria-label={`Remove ${opt.label}`}
                     >
@@ -93,7 +93,7 @@ export function MultiSelect({
                 key={opt.value}
                 type="button"
                 className={cn(
-                  'relative flex w-full cursor-pointer select-none items-center rounded-md px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground',
+                  'hover:bg-accent hover:text-accent-foreground relative flex w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-sm outline-none select-none',
                   isSelected && 'bg-accent',
                 )}
                 onClick={() => toggle(opt.value)}

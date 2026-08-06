@@ -25,10 +25,6 @@ export {
   variants,
 } from './lib/variants'
 
-export {
-  getTransition,
-  transitions,
-  type TransitionPreset,
-} from './lib/transitions'
+export { getTransition, transitions, type TransitionPreset } from './lib/transitions'
 
 export { cn } from './lib/cn'

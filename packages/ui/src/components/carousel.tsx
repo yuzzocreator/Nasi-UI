@@ -67,7 +67,7 @@ export function Carousel({
             type="button"
             variant="outline"
             size="icon"
-            className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur"
+            className="bg-background/80 absolute top-1/2 left-3 -translate-y-1/2 rounded-full backdrop-blur"
             onClick={() => goTo(index - 1)}
             aria-label="Previous slide"
           >
@@ -77,7 +77,7 @@ export function Carousel({
             type="button"
             variant="outline"
             size="icon"
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur"
+            className="bg-background/80 absolute top-1/2 right-3 -translate-y-1/2 rounded-full backdrop-blur"
             onClick={() => goTo(index + 1)}
             aria-label="Next slide"
           >
@@ -106,10 +106,7 @@ export function Carousel({
   )
 }
 
-export function CarouselItem({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function CarouselItem({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('w-full', className)} {...props} />
 }
 

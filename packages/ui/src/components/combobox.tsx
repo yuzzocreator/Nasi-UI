@@ -67,19 +67,19 @@ export function Combobox({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={searchPlaceholder}
-            className="flex h-10 w-full bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground"
+            className="placeholder:text-muted-foreground flex h-10 w-full bg-transparent py-3 text-sm outline-none"
           />
         </div>
         <div className="max-h-60 overflow-auto p-1">
           {filtered.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">{emptyMessage}</p>
+            <p className="text-muted-foreground py-6 text-center text-sm">{emptyMessage}</p>
           ) : (
             filtered.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 className={cn(
-                  'relative flex w-full cursor-pointer select-none items-center rounded-md px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground',
+                  'hover:bg-accent hover:text-accent-foreground relative flex w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-sm outline-none select-none',
                   value === opt.value && 'bg-accent',
                 )}
                 onClick={() => {

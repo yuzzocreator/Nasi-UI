@@ -15,10 +15,15 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   items?: Array<{ label: string; href: string; icon?: React.ComponentType<{ className?: string }> }>
 }
 
-function Sidebar({ className, title = 'Navigation', items = defaultItems, ...props }: SidebarProps) {
+function Sidebar({
+  className,
+  title = 'Navigation',
+  items = defaultItems,
+  ...props
+}: SidebarProps) {
   return (
     <aside
-      className={cn('flex h-full w-64 flex-col border-r bg-background p-4', className)}
+      className={cn('bg-background flex h-full w-64 flex-col border-r p-4', className)}
       {...props}
     >
       <div className="mb-4 px-2">

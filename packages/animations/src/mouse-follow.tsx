@@ -42,16 +42,10 @@ export function MouseFollow({
   if (reduced) return null
 
   return (
-    <div
-      className={cn('pointer-events-none fixed inset-0 z-50', className)}
-      aria-hidden
-    >
+    <div className={cn('pointer-events-none fixed inset-0 z-50', className)} aria-hidden>
       {glow ? (
         <motion.div
-          className={cn(
-            'absolute rounded-full bg-primary/20 blur-2xl',
-            glowClassName,
-          )}
+          className={cn('bg-primary/20 absolute rounded-full blur-2xl', glowClassName)}
           style={{
             x: springX,
             y: springY,
@@ -63,10 +57,7 @@ export function MouseFollow({
         />
       ) : null}
       <motion.div
-        className={cn(
-          'absolute rounded-full bg-primary shadow-lg shadow-primary/30',
-          dotClassName,
-        )}
+        className={cn('bg-primary shadow-primary/30 absolute rounded-full shadow-lg', dotClassName)}
         style={{
           x: springX,
           y: springY,

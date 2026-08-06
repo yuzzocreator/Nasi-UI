@@ -1,29 +1,29 @@
-"use client";
+'use client'
 
-import { Bell, Search, Settings, User } from "lucide-react";
-import { motion } from "motion/react";
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Bell, Search, Settings, User } from 'lucide-react'
+import { motion } from 'motion/react'
+import { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 
 export function HeroVisual() {
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false)
 
   return (
-    <div className="glow-border relative overflow-hidden rounded-2xl border border-border/80 bg-card/50 backdrop-blur-sm">
-      <div className="shimmer absolute inset-0 pointer-events-none" aria-hidden />
+    <div className="glow-border border-border/80 bg-card/50 relative overflow-hidden rounded-2xl border backdrop-blur-sm">
+      <div className="shimmer pointer-events-none absolute inset-0" aria-hidden />
 
       {/* Mock app chrome */}
-      <div className="flex items-center gap-2 border-b border-border/60 px-4 py-3">
+      <div className="border-border/60 flex items-center gap-2 border-b px-4 py-3">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-500/60" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/60" />
         </div>
         <div className="ml-2 flex-1">
-          <div className="mx-auto max-w-[200px] rounded-md bg-muted/60 px-3 py-1 text-center text-[10px] text-muted-foreground">
+          <div className="bg-muted/60 text-muted-foreground mx-auto max-w-[200px] rounded-md px-3 py-1 text-center text-[10px]">
             app.nasiui.dev
           </div>
         </div>
@@ -32,12 +32,12 @@ export function HeroVisual() {
       <div className="p-4 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="bg-primary/10 text-primary flex h-8 w-8 items-center justify-center rounded-lg">
               <User className="h-4 w-4" />
             </div>
             <div>
               <p className="text-sm font-medium">Dashboard</p>
-              <p className="text-xs text-muted-foreground">Welcome back</p>
+              <p className="text-muted-foreground text-xs">Welcome back</p>
             </div>
           </div>
           <div className="flex gap-1">
@@ -94,21 +94,21 @@ export function HeroVisual() {
       {/* Dialog mock overlay */}
       {dialogOpen && (
         <motion.div
-          className="absolute inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm"
+          className="bg-background/60 absolute inset-0 flex items-center justify-center backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setDialogOpen(false)}
         >
           <motion.div
-            className="mx-4 w-full max-w-sm rounded-xl border border-border bg-card p-6 shadow-2xl"
+            className="border-border bg-card mx-4 w-full max-w-sm rounded-xl border p-6 shadow-2xl"
             initial={{ opacity: 0, scale: 0.95, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-base font-semibold">Confirm action</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-2 text-sm">
               This dialog is rendered with NasiUI primitives. Click outside or cancel to close.
             </p>
             <div className="mt-4 flex justify-end gap-2">
@@ -123,5 +123,5 @@ export function HeroVisual() {
         </motion.div>
       )}
     </div>
-  );
+  )
 }

@@ -1,11 +1,5 @@
 export type TemplateCategory =
-  | 'product'
-  | 'marketing'
-  | 'commerce'
-  | 'admin'
-  | 'content'
-  | 'industry'
-  | 'utility'
+  'product' | 'marketing' | 'commerce' | 'admin' | 'content' | 'industry' | 'utility'
 
 export interface TemplatePage {
   path: string
@@ -185,7 +179,11 @@ export const TEMPLATES: Template[] = [
     ],
     features: ['Kanban pipeline', 'Contact table', 'Activity feed', 'Notes', 'Quick actions'],
     preview: { from: '#2563eb', to: '#7c3aed' },
-    keyFiles: ['app/crm/page.tsx', 'components/crm/pipeline-board.tsx', 'components/crm/contact-table.tsx'],
+    keyFiles: [
+      'app/crm/page.tsx',
+      'components/crm/pipeline-board.tsx',
+      'components/crm/contact-table.tsx',
+    ],
   },
   {
     id: 'cms',
@@ -227,7 +225,13 @@ export const TEMPLATES: Template[] = [
       { path: '/providers', title: 'Providers', description: 'Doctor profiles' },
       { path: '/appointments', title: 'Appointments', description: 'Booking flow' },
     ],
-    features: ['Service cards', 'Provider profiles', 'Appointment booking', 'Insurance info', 'FAQ'],
+    features: [
+      'Service cards',
+      'Provider profiles',
+      'Appointment booking',
+      'Insurance info',
+      'FAQ',
+    ],
     preview: { from: '#0e7490', to: '#0284c7' },
     keyFiles: ['app/services/page.tsx', 'components/medical/provider-card.tsx'],
   },
@@ -242,7 +246,13 @@ export const TEMPLATES: Template[] = [
       { path: '/security', title: 'Security', description: 'Trust and compliance' },
       { path: '/signup', title: 'Sign Up', description: 'Account creation' },
     ],
-    features: ['Trust badges', 'Product tabs', 'ROI calculator', 'Compliance footer', 'Secure forms'],
+    features: [
+      'Trust badges',
+      'Product tabs',
+      'ROI calculator',
+      'Compliance footer',
+      'Secure forms',
+    ],
     preview: { from: '#064e3b', to: '#065f46' },
     keyFiles: ['app/page.tsx', 'components/finance/product-tabs.tsx'],
   },
@@ -257,7 +267,13 @@ export const TEMPLATES: Template[] = [
       { path: '/courses/[slug]', title: 'Course', description: 'Course detail' },
       { path: '/instructors', title: 'Instructors', description: 'Teacher profiles' },
     ],
-    features: ['Course cards', 'Progress bars', 'Instructor bios', 'Enrollment CTA', 'Curriculum accordion'],
+    features: [
+      'Course cards',
+      'Progress bars',
+      'Instructor bios',
+      'Enrollment CTA',
+      'Curriculum accordion',
+    ],
     preview: { from: '#4338ca', to: '#7c3aed' },
     keyFiles: ['app/courses/page.tsx', 'components/education/course-card.tsx'],
   },
@@ -297,7 +313,13 @@ export const TEMPLATES: Template[] = [
       { path: '/forgot-password', title: 'Forgot Password', description: 'Reset request' },
       { path: '/verify', title: 'Verify Email', description: 'Email verification' },
     ],
-    features: ['Split layout', 'OAuth buttons', 'Form validation', 'Password strength', 'Illustrations'],
+    features: [
+      'Split layout',
+      'OAuth buttons',
+      'Form validation',
+      'Password strength',
+      'Illustrations',
+    ],
     preview: { from: '#312e81', to: '#4f46e5' },
     keyFiles: ['app/login/page.tsx', 'app/register/page.tsx', 'components/auth/auth-form.tsx'],
   },
@@ -307,9 +329,19 @@ export const TEMPLATES: Template[] = [
     category: 'utility',
     description: 'Standalone pricing page with toggle, comparison table, and FAQ.',
     pages: [{ path: '/pricing', title: 'Pricing', description: 'Plans and comparison' }],
-    features: ['Monthly/yearly toggle', 'Feature matrix', 'Enterprise CTA', 'FAQ', 'Money-back badge'],
+    features: [
+      'Monthly/yearly toggle',
+      'Feature matrix',
+      'Enterprise CTA',
+      'FAQ',
+      'Money-back badge',
+    ],
     preview: { from: '#0891b2', to: '#0284c7' },
-    keyFiles: ['app/pricing/page.tsx', 'components/pricing/plan-card.tsx', 'components/pricing/comparison.tsx'],
+    keyFiles: [
+      'app/pricing/page.tsx',
+      'components/pricing/plan-card.tsx',
+      'components/pricing/comparison.tsx',
+    ],
   },
   {
     id: 'contact',
@@ -337,7 +369,13 @@ export const TEMPLATES: Template[] = [
     category: 'utility',
     description: 'Maintenance mode page with countdown and status subscription.',
     pages: [{ path: '/maintenance', title: 'Maintenance', description: 'Site maintenance notice' }],
-    features: ['Countdown timer', 'Status message', 'Email notify', 'Social links', 'Minimal branding'],
+    features: [
+      'Countdown timer',
+      'Status message',
+      'Email notify',
+      'Social links',
+      'Minimal branding',
+    ],
     preview: { from: '#374151', to: '#6b7280' },
     keyFiles: ['app/maintenance/page.tsx', 'components/maintenance/countdown.tsx'],
   },

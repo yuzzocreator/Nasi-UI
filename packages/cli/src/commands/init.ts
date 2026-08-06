@@ -81,7 +81,10 @@ export function createInitCommand() {
   const command = new Command('init')
     .description('Initialize NasiUI in your project')
     .option('-y, --yes', 'Skip confirmation prompts', false)
-    .option('-t, --template <id>', 'Scaffold a starter template (e.g. saas, dashboard, authentication)')
+    .option(
+      '-t, --template <id>',
+      'Scaffold a starter template (e.g. saas, dashboard, authentication)',
+    )
     .option('--cwd <path>', 'Working directory', process.cwd())
     .action(async (options: { yes: boolean; template?: string; cwd: string }) => {
       try {
@@ -191,7 +194,17 @@ async function runInit(cwd: string, yes: boolean, templateId?: string) {
     const spinner2 = ora(`Scaffolding ${templateId} template`).start()
     try {
       const templateComponents: Record<string, string[]> = {
-        saas: ['button', 'card', 'badge', 'input', 'label', 'checkbox', 'separator', 'login-form', 'admin-shell'],
+        saas: [
+          'button',
+          'card',
+          'badge',
+          'input',
+          'label',
+          'checkbox',
+          'separator',
+          'login-form',
+          'admin-shell',
+        ],
         dashboard: ['button', 'card', 'badge', 'separator', 'admin-shell'],
         authentication: ['button', 'card', 'input', 'label', 'checkbox', 'separator', 'login-form'],
       }

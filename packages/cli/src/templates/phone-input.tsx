@@ -19,7 +19,7 @@ export function PhoneInput({
 }: PhoneInputProps) {
   return (
     <div className={cn('flex', className)}>
-      <span className="inline-flex items-center rounded-l-md border border-r-0 bg-muted px-3 text-sm text-muted-foreground">
+      <span className="bg-muted text-muted-foreground inline-flex items-center rounded-l-md border border-r-0 px-3 text-sm">
         {countryCode}
       </span>
       <Input

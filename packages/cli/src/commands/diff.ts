@@ -3,11 +3,7 @@ import pc from 'picocolors'
 import { loadConfig } from '../utils/config.js'
 import { readLocalComponent } from '../utils/install.js'
 import { CLIError, handleError, logger } from '../utils/logger.js'
-import {
-  getRegistryItem,
-  resolveRegistryName,
-  resolveTargetPath,
-} from '../utils/registry.js'
+import { getRegistryItem, resolveRegistryName, resolveTargetPath } from '../utils/registry.js'
 import { getTransformedTemplate } from '../utils/transform.js'
 
 export function createDiffCommand() {
@@ -36,7 +32,10 @@ async function runDiff(cwd: string, name: string) {
   const item = getRegistryItem(key)
 
   if (!item) {
-    throw new CLIError(`Unknown component: ${name}`, 'Run `nasiui list` to see available components.')
+    throw new CLIError(
+      `Unknown component: ${name}`,
+      'Run `nasiui list` to see available components.',
+    )
   }
 
   const relativePath = resolveTargetPath(item.target, config)

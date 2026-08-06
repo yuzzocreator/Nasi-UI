@@ -26,7 +26,7 @@ function BentoGridItem({ className, ...props }: React.HTMLAttributes<HTMLDivElem
   return (
     <div
       className={cn(
-        'group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md',
+        'group bg-card relative overflow-hidden rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md',
         className,
       )}
       {...props}

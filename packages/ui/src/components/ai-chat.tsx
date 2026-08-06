@@ -46,7 +46,7 @@ function AiChat({
 
   return (
     <div
-      className={cn('flex h-[500px] flex-col overflow-hidden rounded-xl border bg-card', className)}
+      className={cn('bg-card flex h-[500px] flex-col overflow-hidden rounded-xl border', className)}
       {...props}
     >
       <ScrollArea className="flex-1 p-4">
@@ -80,7 +80,7 @@ function AiChat({
                   <Bot className="h-4 w-4" />
                 </AvatarFallback>
               </Avatar>
-              <div className="rounded-2xl bg-muted px-4 py-2 text-sm text-muted-foreground">
+              <div className="bg-muted text-muted-foreground rounded-2xl px-4 py-2 text-sm">
                 Thinking…
               </div>
             </div>
@@ -102,7 +102,12 @@ function AiChat({
             }
           }}
         />
-        <Button size="icon" onClick={handleSend} disabled={loading || !input.trim()} aria-label="Send">
+        <Button
+          size="icon"
+          onClick={handleSend}
+          disabled={loading || !input.trim()}
+          aria-label="Send"
+        >
           <Send className="h-4 w-4" />
         </Button>
       </div>

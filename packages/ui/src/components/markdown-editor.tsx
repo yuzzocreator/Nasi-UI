@@ -61,7 +61,10 @@ function MarkdownEditor({ value = '', onChange, placeholder, className }: Markdo
         <TabsContent value="preview" className="m-0">
           <div
             className="prose prose-sm dark:prose-invert min-h-[200px] max-w-none p-4 text-sm"
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(value) || '<p class="text-muted-foreground">Nothing to preview</p>' }}
+            dangerouslySetInnerHTML={{
+              __html:
+                renderMarkdown(value) || '<p class="text-muted-foreground">Nothing to preview</p>',
+            }}
           />
         </TabsContent>
       </Tabs>

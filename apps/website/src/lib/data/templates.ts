@@ -38,7 +38,7 @@ export const templates: Template[] = TEMPLATES.map((template, index) => ({
         ? 'E-commerce'
         : template.id.includes('dashboard') || template.id === 'crm' || template.id === 'cms'
           ? 'Dashboard'
-          : categoryMap[template.category] ?? 'App',
+          : (categoryMap[template.category] ?? 'App'),
   tags: template.features.slice(0, 3),
   featured: index < 4,
   pages: template.pages.map((page) => page.title),

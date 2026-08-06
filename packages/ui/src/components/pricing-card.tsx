@@ -39,13 +39,11 @@ function PricingCard({
     <Card
       className={cn(
         'relative flex flex-col',
-        highlighted && 'border-primary shadow-lg ring-1 ring-primary/20',
+        highlighted && 'border-primary ring-primary/20 shadow-lg ring-1',
         className,
       )}
     >
-      {badge ? (
-        <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">{badge}</Badge>
-      ) : null}
+      {badge ? <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">{badge}</Badge> : null}
       <CardHeader>
         <CardTitle>{name}</CardTitle>
         {description ? <CardDescription>{description}</CardDescription> : null}
@@ -64,7 +62,9 @@ function PricingCard({
                   feature.included === false ? 'text-muted-foreground/40' : 'text-primary',
                 )}
               />
-              <span className={feature.included === false ? 'text-muted-foreground line-through' : ''}>
+              <span
+                className={feature.included === false ? 'text-muted-foreground line-through' : ''}
+              >
                 {feature.label}
               </span>
             </li>
@@ -72,7 +72,11 @@ function PricingCard({
         </ul>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" variant={highlighted ? 'default' : 'outline'} onClick={onCtaClick}>
+        <Button
+          className="w-full"
+          variant={highlighted ? 'default' : 'outline'}
+          onClick={onCtaClick}
+        >
           {ctaLabel}
         </Button>
       </CardFooter>

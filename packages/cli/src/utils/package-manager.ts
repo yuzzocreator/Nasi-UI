@@ -11,7 +11,9 @@ export function getInstallCommand(pm: PackageManager, packages: string[], dev = 
     case 'bun':
       return dev ? ['bun', 'add', '-d', ...packages] : ['bun', 'add', ...packages]
     default:
-      return dev ? ['npm', 'install', '--save-dev', ...packages] : ['npm', 'install', '--save', ...packages]
+      return dev
+        ? ['npm', 'install', '--save-dev', ...packages]
+        : ['npm', 'install', '--save', ...packages]
   }
 }
 

@@ -12,12 +12,7 @@ export interface NasiLogoProps extends React.SVGProps<SVGSVGElement> {
  * Full NasiUI logo — logomark with optional wordmark.
  * For mark-only usage, prefer `NasiLogoMark`.
  */
-export function NasiLogo({
-  showWordmark = true,
-  size = 28,
-  className,
-  ...props
-}: NasiLogoProps) {
+export function NasiLogo({ showWordmark = true, size = 28, className, ...props }: NasiLogoProps) {
   if (!showWordmark) {
     return <NasiLogoMark size={size} className={className} {...props} />
   }

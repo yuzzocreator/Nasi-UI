@@ -63,7 +63,7 @@ export function StepNav({
               <span className="hidden sm:block">
                 <span className="block text-sm font-medium">{step.title}</span>
                 {step.description && (
-                  <span className="block text-xs text-muted-foreground">{step.description}</span>
+                  <span className="text-muted-foreground block text-xs">{step.description}</span>
                 )}
               </span>
             </button>

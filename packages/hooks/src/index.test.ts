@@ -12,10 +12,9 @@ describe('useDebounce', () => {
   })
 
   it('debounces value updates', () => {
-    const { result, rerender } = renderHook(
-      ({ value }) => useDebounce(value, 300),
-      { initialProps: { value: 'a' } },
-    )
+    const { result, rerender } = renderHook(({ value }) => useDebounce(value, 300), {
+      initialProps: { value: 'a' },
+    })
 
     expect(result.current).toBe('a')
     rerender({ value: 'ab' })

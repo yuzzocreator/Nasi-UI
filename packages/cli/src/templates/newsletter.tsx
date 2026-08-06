@@ -40,11 +40,11 @@ export function Newsletter({
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn('rounded-xl border bg-card p-6 shadow-sm', className)}
+      className={cn('bg-card rounded-xl border p-6 shadow-sm', className)}
       {...props}
     >
       <h3 className="text-lg font-semibold">{title}</h3>
-      {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
+      {description && <p className="text-muted-foreground mt-1 text-sm">{description}</p>}
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <Input
           type="email"

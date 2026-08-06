@@ -27,7 +27,7 @@ function Feature({
       <div className="mx-auto max-w-5xl space-y-10">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight">{heading}</h2>
-          {subheading ? <p className="mt-2 text-muted-foreground">{subheading}</p> : null}
+          {subheading ? <p className="text-muted-foreground mt-2">{subheading}</p> : null}
         </div>
         <div
           className={cn(
@@ -39,15 +39,15 @@ function Feature({
           {items.map((item) => (
             <div
               key={item.title}
-              className="rounded-xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="bg-card rounded-xl border p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               {item.icon ? (
-                <div className="mb-4 inline-flex rounded-lg bg-primary/10 p-2 text-primary">
+                <div className="bg-primary/10 text-primary mb-4 inline-flex rounded-lg p-2">
                   {item.icon}
                 </div>
               ) : null}
               <h3 className="font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+              <p className="text-muted-foreground mt-2 text-sm">{item.description}</p>
             </div>
           ))}
         </div>

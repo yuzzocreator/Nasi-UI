@@ -34,25 +34,41 @@ export function ImageCompare({
   return (
     <div
       ref={containerRef}
-      className={cn('relative aspect-video w-full select-none overflow-hidden rounded-lg border', className)}
+      className={cn(
+        'relative aspect-video w-full overflow-hidden rounded-lg border select-none',
+        className,
+      )}
       onPointerMove={(e) => e.buttons === 1 && updatePosition(e.clientX)}
       onPointerDown={(e) => updatePosition(e.clientX)}
       {...props}
     >
-      <img src={afterSrc} alt={afterLabel} className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={afterSrc}
+        alt={afterLabel}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-        <img src={beforeSrc} alt={beforeLabel} className="h-full w-full max-w-none object-cover" style={{ width: containerRef.current?.offsetWidth }} />
+        <img
+          src={beforeSrc}
+          alt={beforeLabel}
+          className="h-full w-full max-w-none object-cover"
+          style={{ width: containerRef.current?.offsetWidth }}
+        />
       </div>
       <div
         className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 cursor-ew-resize bg-white shadow-md"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-background shadow">
+        <div className="bg-background absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border shadow">
           ↔
         </div>
       </div>
-      <span className="absolute left-3 top-3 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{beforeLabel}</span>
-      <span className="absolute right-3 top-3 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{afterLabel}</span>
+      <span className="absolute top-3 left-3 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
+        {beforeLabel}
+      </span>
+      <span className="absolute top-3 right-3 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
+        {afterLabel}
+      </span>
     </div>
   )
 }

@@ -64,9 +64,9 @@ function FileUpload({
           dragOver ? 'border-primary bg-primary/5' : 'border-input hover:border-primary/50',
         )}
       >
-        <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+        <Upload className="text-muted-foreground mb-2 h-8 w-8" />
         <p className="text-sm font-medium">Drop files here or click to browse</p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="text-muted-foreground mt-1 text-xs">
           {multiple ? 'Multiple files supported' : 'Single file only'}
         </p>
         <input
@@ -78,19 +78,24 @@ function FileUpload({
           onChange={(e) => addFiles(e.target.files)}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p className="text-destructive text-sm">{error}</p> : null}
       {value.length > 0 ? (
         <ul className="space-y-2">
           {value.map((file, index) => (
             <li
               key={`${file.name}-${index}`}
-              className="flex items-center justify-between rounded-lg border bg-muted/30 px-3 py-2 text-sm"
+              className="bg-muted/30 flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
             >
               <span className="flex items-center gap-2 truncate">
                 <FileIcon className="h-4 w-4 shrink-0" />
                 {file.name}
               </span>
-              <Button variant="ghost" size="icon" onClick={() => removeFile(index)} aria-label="Remove file">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => removeFile(index)}
+                aria-label="Remove file"
+              >
                 <X className="h-4 w-4" />
               </Button>
             </li>

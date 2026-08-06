@@ -56,9 +56,7 @@ function Kanban({ className, columns, onCardMove, ...props }: KanbanProps) {
                 <Card
                   key={card.id}
                   draggable
-                  onDragStart={() =>
-                    setDragging({ cardId: card.id, fromColumnId: column.id })
-                  }
+                  onDragStart={() => setDragging({ cardId: card.id, fromColumnId: column.id })}
                   className="cursor-grab active:cursor-grabbing"
                 >
                   <CardHeader className="p-4 pb-2">
@@ -67,7 +65,7 @@ function Kanban({ className, columns, onCardMove, ...props }: KanbanProps) {
                   {card.description || card.tag ? (
                     <CardContent className="space-y-2 p-4 pt-0">
                       {card.description ? (
-                        <p className="text-xs text-muted-foreground">{card.description}</p>
+                        <p className="text-muted-foreground text-xs">{card.description}</p>
                       ) : null}
                       {card.tag ? <Badge variant="outline">{card.tag}</Badge> : null}
                     </CardContent>

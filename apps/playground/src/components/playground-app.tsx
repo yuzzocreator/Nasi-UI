@@ -1,79 +1,71 @@
-"use client";
+'use client'
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  Play,
-  Share2,
-  Sparkles,
-} from "lucide-react";
-import { PreviewErrorBoundary } from "./preview-error-boundary";
-import { ThemeToggle } from "./theme-toggle";
-import { compilePreview } from "@/lib/compiler";
-import { buildShareUrl, exportCode, readStateFromUrl } from "@/lib/share";
-import { cn } from "@/lib/utils";
-import { getPreset, presets } from "@/presets/index";
+import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
+import { motion } from 'motion/react'
+import { Check, Copy, Download, ExternalLink, Play, Share2, Sparkles } from 'lucide-react'
+import { PreviewErrorBoundary } from './preview-error-boundary'
+import { ThemeToggle } from './theme-toggle'
+import { compilePreview } from '@/lib/compiler'
+import { buildShareUrl, exportCode, readStateFromUrl } from '@/lib/share'
+import { cn } from '@/lib/utils'
+import { getPreset, presets } from '@/presets/index'
 
 export function PlaygroundApp() {
-  const initialPreset = presets[0]!;
-  const [presetId, setPresetId] = useState(initialPreset.id);
-  const [code, setCode] = useState(initialPreset.code);
-  const [copied, setCopied] = useState(false);
-  const [shared, setShared] = useState(false);
-  const [runtimeError, setRuntimeError] = useState<string | null>(null);
+  const initialPreset = presets[0]!
+  const [presetId, setPresetId] = useState(initialPreset.id)
+  const [code, setCode] = useState(initialPreset.code)
+  const [copied, setCopied] = useState(false)
+  const [shared, setShared] = useState(false)
+  const [runtimeError, setRuntimeError] = useState<string | null>(null)
 
   useEffect(() => {
-    const fromUrl = readStateFromUrl();
+    const fromUrl = readStateFromUrl()
     if (fromUrl) {
-      setPresetId(fromUrl.preset);
-      setCode(fromUrl.code);
+      setPresetId(fromUrl.preset)
+      setCode(fromUrl.code)
     }
-  }, []);
+  }, [])
 
   const { PreviewComponent, compileError } = useMemo(() => {
     try {
-      return { PreviewComponent: compilePreview(code), compileError: null as string | null };
+      return { PreviewComponent: compilePreview(code), compileError: null as string | null }
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Unable to compile preview.";
-      return { PreviewComponent: null, compileError: message };
+      const message = error instanceof Error ? error.message : 'Unable to compile preview.'
+      return { PreviewComponent: null, compileError: message }
     }
-  }, [code]);
+  }, [code])
 
   useEffect(() => {
-    setRuntimeError(null);
-  }, [code]);
+    setRuntimeError(null)
+  }, [code])
 
   function handlePresetChange(id: string) {
-    const preset = getPreset(id);
-    setPresetId(preset.id);
-    setCode(preset.code);
+    const preset = getPreset(id)
+    setPresetId(preset.id)
+    setCode(preset.code)
   }
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    await navigator.clipboard.writeText(code)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2000)
   }
 
   async function handleShare() {
-    const url = buildShareUrl({ code, preset: presetId });
-    await navigator.clipboard.writeText(url);
-    setShared(true);
-    window.history.replaceState({}, "", url);
-    window.setTimeout(() => setShared(false), 2000);
+    const url = buildShareUrl({ code, preset: presetId })
+    await navigator.clipboard.writeText(url)
+    setShared(true)
+    window.history.replaceState({}, '', url)
+    window.setTimeout(() => setShared(false), 2000)
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-background/80 backdrop-blur-xl">
+    <div className="bg-background min-h-screen">
+      <header className="border-border bg-background/80 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-4 px-4 lg:px-6">
           <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <span className="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
               <Sparkles className="h-4 w-4" />
             </span>
             NasiUI Playground
@@ -82,7 +74,7 @@ export function PlaygroundApp() {
             <Link
               href="http://localhost:3001/docs/introduction"
               target="_blank"
-              className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:inline-flex"
+              className="text-muted-foreground hover:bg-accent hover:text-foreground hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors sm:inline-flex"
             >
               Docs
               <ExternalLink className="h-3.5 w-3.5" />
@@ -93,8 +85,8 @@ export function PlaygroundApp() {
       </header>
 
       <div className="mx-auto grid max-w-[1600px] gap-4 p-4 lg:grid-cols-2 lg:p-6">
-        <section className="flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-border bg-card">
-          <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
+        <section className="border-border bg-card flex min-h-[520px] flex-col overflow-hidden rounded-2xl border">
+          <div className="border-border flex flex-wrap items-center gap-2 border-b p-3">
             <div className="flex flex-wrap gap-1.5">
               {presets.map((preset) => (
                 <button
@@ -102,10 +94,10 @@ export function PlaygroundApp() {
                   type="button"
                   onClick={() => handlePresetChange(preset.id)}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                    'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
                     presetId === preset.id
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:text-foreground",
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {preset.name}
@@ -116,15 +108,15 @@ export function PlaygroundApp() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs transition-colors hover:bg-accent"
+                className="border-border hover:bg-accent inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? "Copied" : "Copy"}
+                {copied ? 'Copied' : 'Copy'}
               </button>
               <button
                 type="button"
                 onClick={() => exportCode(code, `${presetId}.tsx`)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs transition-colors hover:bg-accent"
+                className="border-border hover:bg-accent inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export
@@ -132,10 +124,10 @@ export function PlaygroundApp() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs transition-colors hover:bg-accent"
+                className="border-border hover:bg-accent inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors"
               >
                 {shared ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-                {shared ? "Link copied" : "Share"}
+                {shared ? 'Link copied' : 'Share'}
               </button>
             </div>
           </div>
@@ -148,8 +140,8 @@ export function PlaygroundApp() {
           />
         </section>
 
-        <section className="flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-border bg-card">
-          <div className="flex items-center gap-2 border-b border-border px-4 py-3 text-sm text-muted-foreground">
+        <section className="border-border bg-card flex min-h-[520px] flex-col overflow-hidden rounded-2xl border">
+          <div className="border-border text-muted-foreground flex items-center gap-2 border-b px-4 py-3 text-sm">
             <Play className="h-4 w-4" />
             Live preview
           </div>
@@ -162,9 +154,9 @@ export function PlaygroundApp() {
               className="w-full"
             >
               {compileError || runtimeError ? (
-                <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-                  <p className="font-medium">{compileError ? "Compile error" : "Preview error"}</p>
-                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap font-mono text-xs opacity-90">
+                <div className="border-destructive/30 bg-destructive/5 text-destructive rounded-xl border p-4 text-sm">
+                  <p className="font-medium">{compileError ? 'Compile error' : 'Preview error'}</p>
+                  <pre className="mt-2 overflow-x-auto font-mono text-xs whitespace-pre-wrap opacity-90">
                     {compileError ?? runtimeError}
                   </pre>
                 </div>
@@ -178,5 +170,5 @@ export function PlaygroundApp() {
         </section>
       </div>
     </div>
-  );
+  )
 }

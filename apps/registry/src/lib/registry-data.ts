@@ -179,18 +179,14 @@ export const REGISTRY_ITEMS: Record<string, RegistryItem> = {
     description: 'Displays a button or a component that looks like a button.',
     dependencies: ['@radix-ui/react-slot', 'class-variance-authority'],
     registryDependencies: ['utils'],
-    files: [
-      { path: 'components/ui/button.tsx', content: buttonContent, type: 'registry:ui' },
-    ],
+    files: [{ path: 'components/ui/button.tsx', content: buttonContent, type: 'registry:ui' }],
   },
   card: {
     name: 'card',
     type: 'registry:ui',
     description: 'Displays a card with header, content, and footer.',
     registryDependencies: ['utils'],
-    files: [
-      { path: 'components/ui/card.tsx', content: cardContent, type: 'registry:ui' },
-    ],
+    files: [{ path: 'components/ui/card.tsx', content: cardContent, type: 'registry:ui' }],
   },
   dialog: {
     name: 'dialog',
@@ -198,18 +194,14 @@ export const REGISTRY_ITEMS: Record<string, RegistryItem> = {
     description: 'A modal dialog built on Radix UI.',
     dependencies: ['@radix-ui/react-dialog', 'lucide-react'],
     registryDependencies: ['utils'],
-    files: [
-      { path: 'components/ui/dialog.tsx', content: dialogContent, type: 'registry:ui' },
-    ],
+    files: [{ path: 'components/ui/dialog.tsx', content: dialogContent, type: 'registry:ui' }],
   },
   input: {
     name: 'input',
     type: 'registry:ui',
     description: 'Displays a form input field.',
     registryDependencies: ['utils'],
-    files: [
-      { path: 'components/ui/input.tsx', content: inputContent, type: 'registry:ui' },
-    ],
+    files: [{ path: 'components/ui/input.tsx', content: inputContent, type: 'registry:ui' }],
   },
   hero: {
     name: 'hero',
@@ -217,9 +209,7 @@ export const REGISTRY_ITEMS: Record<string, RegistryItem> = {
     description: 'Marketing hero section with headline and CTAs.',
     dependencies: ['lucide-react'],
     registryDependencies: ['button', 'utils'],
-    files: [
-      { path: 'components/blocks/hero.tsx', content: heroContent, type: 'registry:block' },
-    ],
+    files: [{ path: 'components/blocks/hero.tsx', content: heroContent, type: 'registry:block' }],
   },
   dashboard: {
     name: 'dashboard',
@@ -227,7 +217,11 @@ export const REGISTRY_ITEMS: Record<string, RegistryItem> = {
     description: 'Dashboard overview block with stat cards.',
     registryDependencies: ['card', 'utils'],
     files: [
-      { path: 'components/blocks/dashboard-overview.tsx', content: dashboardContent, type: 'registry:block' },
+      {
+        path: 'components/blocks/dashboard-overview.tsx',
+        content: dashboardContent,
+        type: 'registry:block',
+      },
     ],
   },
 }

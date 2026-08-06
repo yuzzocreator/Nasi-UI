@@ -79,7 +79,7 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(
       <div
         ref={ref}
         className={cn(
-          'flex h-full w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground',
+          'bg-popover text-popover-foreground flex h-full w-full flex-col overflow-hidden rounded-lg border',
           className,
         )}
         {...props}
@@ -91,16 +91,16 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground"
+            className="placeholder:text-muted-foreground flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none"
           />
         </div>
         <div className="max-h-[300px] overflow-y-auto p-1">
           {flat.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">{emptyMessage}</p>
+            <p className="text-muted-foreground py-6 text-center text-sm">{emptyMessage}</p>
           ) : (
             groups.map(([group, list]) => (
               <div key={group} className="overflow-hidden p-1">
-                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{group}</p>
+                <p className="text-muted-foreground px-2 py-1.5 text-xs font-medium">{group}</p>
                 {list.map((item) => {
                   const index = flat.indexOf(item)
                   const active = index === activeIndex
@@ -114,7 +114,7 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(
                         onSelect?.(item)
                       }}
                       className={cn(
-                        'relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none',
+                        'relative flex w-full cursor-default items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none',
                         active && 'bg-accent text-accent-foreground',
                       )}
                     >

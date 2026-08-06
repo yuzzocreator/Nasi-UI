@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  COMPONENT_REGISTRY,
-  getComponentsByCategory,
-  getRegistryEntry,
-} from './registry'
+import { COMPONENT_REGISTRY, getComponentsByCategory, getRegistryEntry } from './registry'
 
 describe('COMPONENT_REGISTRY', () => {
   it('contains Button as a form component', () => {

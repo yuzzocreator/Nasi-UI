@@ -4,14 +4,7 @@ import * as React from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { Input } from './input'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from './table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
 
 export type DataTableColumn<T> = {
   id: string
@@ -55,9 +48,7 @@ export function DataTable<T>({
     const q = query.trim().toLowerCase()
     if (!q) return data
     if (searchFilter) return data.filter((row) => searchFilter(row, q))
-    return data.filter((row) =>
-      JSON.stringify(row).toLowerCase().includes(q),
-    )
+    return data.filter((row) => JSON.stringify(row).toLowerCase().includes(q))
   }, [data, query, searchFilter])
 
   const sorted = React.useMemo(() => {
@@ -105,7 +96,7 @@ export function DataTable<T>({
     <div className={cn('space-y-4', className)}>
       {searchable && (
         <div className="relative max-w-sm">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -125,7 +116,7 @@ export function DataTable<T>({
                     type="button"
                     className={cn(
                       'inline-flex items-center',
-                      column.sortable && 'cursor-pointer select-none hover:text-foreground',
+                      column.sortable && 'hover:text-foreground cursor-pointer select-none',
                     )}
                     onClick={() => toggleSort(column.id, column.sortable)}
                   >
@@ -139,7 +130,10 @@ export function DataTable<T>({
           <TableBody>
             {pageData.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+                <TableCell
+                  colSpan={columns.length}
+                  className="text-muted-foreground h-24 text-center"
+                >
                   {emptyMessage}
                 </TableCell>
               </TableRow>
@@ -159,7 +153,7 @@ export function DataTable<T>({
       </div>
 
       {sorted.length > pageSize && (
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="text-muted-foreground flex items-center justify-between text-sm">
           <span>
             Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, sorted.length)} of{' '}
             {sorted.length}

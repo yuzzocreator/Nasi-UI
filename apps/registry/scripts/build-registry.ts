@@ -33,10 +33,7 @@ interface RegistryItem {
 }
 
 function readComponentSource(name: string): string | null {
-  const candidates = [
-    join(UI_SRC, `${name}.tsx`),
-    join(UI_SRC, 'blocks', `${name}.tsx`),
-  ]
+  const candidates = [join(UI_SRC, `${name}.tsx`), join(UI_SRC, 'blocks', `${name}.tsx`)]
 
   for (const filePath of candidates) {
     try {
@@ -56,7 +53,11 @@ function toRegistryPath(name: string, type: RegistryItem['type']): string {
   return `components/ui/${name}.tsx`
 }
 
-function buildItem(name: string, type: RegistryItem['type'], description: string): RegistryItem | null {
+function buildItem(
+  name: string,
+  type: RegistryItem['type'],
+  description: string,
+): RegistryItem | null {
   const content = readComponentSource(name)
   if (!content) {
     console.warn(`[build-registry] Skipping "${name}" — source not found in packages/ui`)

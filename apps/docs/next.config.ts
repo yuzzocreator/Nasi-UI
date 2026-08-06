@@ -1,9 +1,9 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["geist"],
-  pageExtensions: ["ts", "tsx"],
-};
+  transpilePackages: ['geist'],
+  pageExtensions: ['ts', 'tsx'],
+}
 
-export default nextConfig;
+export default nextConfig

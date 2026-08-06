@@ -1,41 +1,41 @@
-"use client";
+'use client'
 
-import { Code2, Copy, Palette, Shield, Zap } from "lucide-react";
-import { motion } from "motion/react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Code2, Copy, Palette, Shield, Zap } from 'lucide-react'
+import { motion } from 'motion/react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 const features = [
   {
     icon: Copy,
-    title: "Copy & Paste",
+    title: 'Copy & Paste',
     description:
-      "Own your components. No npm dependency — copy the source into your project and customize freely.",
+      'Own your components. No npm dependency — copy the source into your project and customize freely.',
   },
   {
     icon: Palette,
-    title: "Themeable",
+    title: 'Themeable',
     description:
-      "CSS variables power every color and radius. Switch themes at runtime or build your own with the visual builder.",
+      'CSS variables power every color and radius. Switch themes at runtime or build your own with the visual builder.',
   },
   {
     icon: Shield,
-    title: "Accessible",
+    title: 'Accessible',
     description:
-      "Built on Radix primitives with WCAG 2.1 compliance. Keyboard navigation and screen reader support included.",
+      'Built on Radix primitives with WCAG 2.1 compliance. Keyboard navigation and screen reader support included.',
   },
   {
     icon: Zap,
-    title: "Performance",
+    title: 'Performance',
     description:
-      "Tree-shakeable, zero runtime overhead. Only ship what you use — no bloated component bundles.",
+      'Tree-shakeable, zero runtime overhead. Only ship what you use — no bloated component bundles.',
   },
   {
     icon: Code2,
-    title: "TypeScript First",
+    title: 'TypeScript First',
     description:
-      "Full type safety with inferred props. Autocomplete and inline docs in your editor from day one.",
+      'Full type safety with inferred props. Autocomplete and inline docs in your editor from day one.',
   },
-];
+]
 
 export function FeatureSection() {
   return (
@@ -45,8 +45,9 @@ export function FeatureSection() {
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Everything you need to ship
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            A complete toolkit for building modern interfaces — without sacrificing control or performance.
+          <p className="text-muted-foreground mt-4">
+            A complete toolkit for building modern interfaces — without sacrificing control or
+            performance.
           </p>
         </div>
 
@@ -56,12 +57,12 @@ export function FeatureSection() {
               key={feature.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, margin: '-50px' }}
               transition={{ delay: i * 0.08, duration: 0.4 }}
             >
-              <Card className="h-full border-border/60 bg-card/50 transition-colors hover:border-border">
+              <Card className="border-border/60 bg-card/50 hover:border-border h-full transition-colors">
                 <CardHeader>
-                  <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className="bg-primary/10 text-primary mb-2 flex h-9 w-9 items-center justify-center rounded-lg">
                     <feature.icon className="h-4 w-4" />
                   </div>
                   <CardTitle className="text-base">{feature.title}</CardTitle>
@@ -74,5 +75,5 @@ export function FeatureSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -37,15 +37,9 @@ export function GradientMesh({
             radial-gradient(at 10% 90%, ${colors[3]} 0px, transparent 40%)
           `,
         }}
-        animate={
-          shouldAnimate
-            ? { rotate: [0, 3, -2, 0], scale: [1, 1.03, 0.98, 1] }
-            : undefined
-        }
+        animate={shouldAnimate ? { rotate: [0, 3, -2, 0], scale: [1, 1.03, 0.98, 1] } : undefined}
         transition={
-          shouldAnimate
-            ? { duration: 18, repeat: Infinity, ease: 'easeInOut' }
-            : undefined
+          shouldAnimate ? { duration: 18, repeat: Infinity, ease: 'easeInOut' } : undefined
         }
       />
     </div>

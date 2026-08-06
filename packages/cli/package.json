@@ -15,7 +15,9 @@
   "bin": {
     "nasiui": "./dist/index.js"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && node scripts/copy-templates.mjs",
     "start": "node dist/index.js",

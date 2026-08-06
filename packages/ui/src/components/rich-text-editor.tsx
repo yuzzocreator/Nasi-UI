@@ -29,19 +29,43 @@ function RichTextEditor({ value, onChange, placeholder, className }: RichTextEdi
   }
 
   return (
-    <div className={cn('overflow-hidden rounded-lg border bg-background', className)}>
+    <div className={cn('bg-background overflow-hidden rounded-lg border', className)}>
       <div className="flex items-center gap-1 border-b p-1">
-        <Button type="button" variant="ghost" size="icon" onClick={() => exec('bold')} aria-label="Bold">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={() => exec('bold')}
+          aria-label="Bold"
+        >
           <Bold className="h-4 w-4" />
         </Button>
-        <Button type="button" variant="ghost" size="icon" onClick={() => exec('italic')} aria-label="Italic">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={() => exec('italic')}
+          aria-label="Italic"
+        >
           <Italic className="h-4 w-4" />
         </Button>
-        <Button type="button" variant="ghost" size="icon" onClick={() => exec('underline')} aria-label="Underline">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={() => exec('underline')}
+          aria-label="Underline"
+        >
           <Underline className="h-4 w-4" />
         </Button>
         <Separator orientation="vertical" className="mx-1 h-6" />
-        <Button type="button" variant="ghost" size="icon" onClick={() => exec('insertUnorderedList')} aria-label="Bullet list">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={() => exec('insertUnorderedList')}
+          aria-label="Bullet list"
+        >
           <List className="h-4 w-4" />
         </Button>
       </div>
@@ -51,7 +75,7 @@ function RichTextEditor({ value, onChange, placeholder, className }: RichTextEdi
         role="textbox"
         aria-multiline
         data-placeholder={placeholder}
-        className="min-h-[160px] px-3 py-2 text-sm outline-none empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)]"
+        className="empty:before:text-muted-foreground min-h-[160px] px-3 py-2 text-sm outline-none empty:before:content-[attr(data-placeholder)]"
         onInput={() => onChange?.(editorRef.current?.innerHTML ?? '')}
         suppressContentEditableWarning
       />

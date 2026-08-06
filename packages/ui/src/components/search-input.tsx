@@ -16,20 +16,20 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
 
     return (
       <div className={cn('relative', className)}>
-        <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
           ref={ref}
           type="search"
           value={value}
           onChange={onChange}
-          className="pl-9 pr-9"
+          className="pr-9 pl-9"
           {...props}
         />
         {showClear && hasValue && (
           <button
             type="button"
             onClick={onClear}
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />

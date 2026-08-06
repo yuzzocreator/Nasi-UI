@@ -1,17 +1,17 @@
-"use client";
+'use client'
 
-import { ArrowRight, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { HeroVisual } from "@/components/hero-visual";
-import { Logo } from "@/components/logo";
+import { ArrowRight, Sparkles } from 'lucide-react'
+import { motion } from 'motion/react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { HeroVisual } from '@/components/hero-visual'
+import { Logo } from '@/components/logo'
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="mesh-gradient grain absolute inset-0" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:pb-32">
+      <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:pb-32">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="max-w-xl">
             <motion.div
@@ -24,7 +24,7 @@ export function Hero() {
                 Build interfaces
                 <span className="text-gradient"> worth shipping</span>
               </h1>
-              <p className="mt-5 text-lg text-muted-foreground">
+              <p className="text-muted-foreground mt-5 text-lg">
                 Open-source components for React and Next.js. Copy, paste, customize — no
                 dependencies on our runtime.
               </p>
@@ -62,5 +62,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

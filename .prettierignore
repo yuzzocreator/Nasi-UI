@@ -1,0 +1,20 @@
+# Generated / vendor
+**/dist/**
+**/.next/**
+**/node_modules/**
+**/coverage/**
+pnpm-lock.yaml
+package-lock.json
+**/*.min.js
+**/*.min.css
+
+# Build caches & local artifacts
+**/.turbo/**
+**/out.txt
+**/err.txt
+
+# Large generated docs builds
+apps/**/.next/**
+
+# VS Code extension lockfile
+packages/vscode-extension/package-lock.json

@@ -24,7 +24,7 @@ function Navbar({ className, logo, links = [], actions, sticky = true, ...props 
   return (
     <header
       className={cn(
-        'z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60',
+        'bg-background/95 supports-[backdrop-filter]:bg-background/60 z-40 w-full border-b backdrop-blur',
         sticky && 'sticky top-0',
         className,
       )}
@@ -39,8 +39,8 @@ function Navbar({ className, logo, links = [], actions, sticky = true, ...props 
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'text-sm transition-colors hover:text-foreground',
-                  link.active ? 'font-medium text-foreground' : 'text-muted-foreground',
+                  'hover:text-foreground text-sm transition-colors',
+                  link.active ? 'text-foreground font-medium' : 'text-muted-foreground',
                 )}
               >
                 {link.label}

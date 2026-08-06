@@ -68,7 +68,7 @@ export function LoginForm({
               {onForgotPassword && (
                 <button
                   type="button"
-                  className="text-sm text-primary hover:underline"
+                  className="text-primary text-sm hover:underline"
                   onClick={onForgotPassword}
                 >
                   Forgot password?
@@ -103,7 +103,7 @@ export function LoginForm({
           <>
             <div className="relative my-6">
               <Separator />
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
+              <span className="bg-card text-muted-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 text-xs">
                 or continue with
               </span>
             </div>
@@ -120,9 +120,9 @@ export function LoginForm({
         )}
       </CardContent>
       {onSignUp && (
-        <CardFooter className="justify-center text-sm text-muted-foreground">
+        <CardFooter className="text-muted-foreground justify-center text-sm">
           Don&apos;t have an account?{' '}
-          <button type="button" className="ml-1 text-primary hover:underline" onClick={onSignUp}>
+          <button type="button" className="text-primary ml-1 hover:underline" onClick={onSignUp}>
             Sign up
           </button>
         </CardFooter>

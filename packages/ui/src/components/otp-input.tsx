@@ -64,7 +64,7 @@ function OtpInput({
           aria-label={`Digit ${index + 1}`}
           onChange={(e) => handleChange(index, e.target.value.replace(/\D/g, ''))}
           onKeyDown={(e) => handleKeyDown(index, e)}
-          className="flex h-12 w-10 rounded-lg border border-input bg-background text-center text-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+          className="border-input bg-background focus-visible:ring-ring flex h-12 w-10 rounded-lg border text-center text-lg shadow-sm focus-visible:ring-2 focus-visible:outline-none disabled:opacity-50"
         />
       ))}
     </div>

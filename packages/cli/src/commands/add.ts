@@ -23,7 +23,10 @@ export function createAddCommand() {
     .action(async (components: string[], options: { cwd: string; overwrite: boolean }) => {
       try {
         if (components.length === 0) {
-          throw new CLIError('Please specify at least one component.', 'Run `nasiui list` to see available components.')
+          throw new CLIError(
+            'Please specify at least one component.',
+            'Run `nasiui list` to see available components.',
+          )
         }
         await runAdd(options.cwd, components, options.overwrite)
       } catch (error) {

@@ -7,10 +7,7 @@ export function createListCommand() {
   const command = new Command('list')
     .description('List available components')
     .option('--cwd <path>', 'Working directory', process.cwd())
-    .option(
-      '-t, --type <type>',
-      'Filter by type (ui, block, community)',
-    )
+    .option('-t, --type <type>', 'Filter by type (ui, block, community)')
     .action(async (options: { type?: string }) => {
       try {
         runList(options.type as RegistryItemType | undefined)

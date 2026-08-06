@@ -7,7 +7,7 @@ export function activate(context: vscode.ExtensionContext) {
       .get<string>('registryUrl', 'https://registry.nasiui.dev')
 
     vscode.window.showInformationMessage(
-      `NasiUI: Add a component with \`npx @nasiui/cli add <name>\`. Registry: ${registryUrl}`
+      `NasiUI: Add a component with \`npx @nasiui/cli add <name>\`. Registry: ${registryUrl}`,
     )
   })
 

@@ -1,41 +1,39 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 type CodeBlockProps = {
-  children?: React.ReactNode;
-  className?: string;
-};
+  children?: React.ReactNode
+  className?: string
+}
 
 function extractText(node: React.ReactNode): string {
-  if (typeof node === "string") return node;
-  if (Array.isArray(node)) return node.map(extractText).join("");
-  if (node && typeof node === "object" && "props" in node) {
-    const props = (node as { props?: { children?: React.ReactNode } }).props;
-    return extractText(props?.children);
+  if (typeof node === 'string') return node
+  if (Array.isArray(node)) return node.map(extractText).join('')
+  if (node && typeof node === 'object' && 'props' in node) {
+    const props = (node as { props?: { children?: React.ReactNode } }).props
+    return extractText(props?.children)
   }
-  return "";
+  return ''
 }
 
 export function CodeBlock({ children, className }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
-  const language = className?.replace("language-", "") ?? "text";
-  const code = extractText(children).replace(/\n$/, "");
+  const [copied, setCopied] = useState(false)
+  const language = className?.replace('language-', '') ?? 'text'
+  const code = extractText(children).replace(/\n$/, '')
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    await navigator.clipboard.writeText(code)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2000)
   }
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border bg-[oklch(0.12_0.015_260)] dark:bg-[oklch(0.08_0.015_260)]">
+    <div className="group border-border relative overflow-hidden rounded-xl border bg-[oklch(0.12_0.015_260)] dark:bg-[oklch(0.08_0.015_260)]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <span className="font-mono text-xs uppercase tracking-wide text-white/50">
-          {language}
-        </span>
+        <span className="font-mono text-xs tracking-wide text-white/50 uppercase">{language}</span>
         <button
           type="button"
           onClick={handleCopy}
@@ -56,10 +54,8 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
         </button>
       </div>
       <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
-        <code className={cn("font-mono text-[0.8125rem] text-white/90", className)}>
-          {code}
-        </code>
+        <code className={cn('font-mono text-[0.8125rem] text-white/90', className)}>{code}</code>
       </pre>
     </div>
-  );
+  )
 }

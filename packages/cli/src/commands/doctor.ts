@@ -47,7 +47,11 @@ async function runDoctor(cwd: string) {
   check(true, `Package manager: ${pm}`)
 
   const project = await detectProject(cwd)
-  check(project.framework !== 'unknown', `Framework: ${project.framework}`, 'Install Next.js, Vite, or React')
+  check(
+    project.framework !== 'unknown',
+    `Framework: ${project.framework}`,
+    'Install Next.js, Vite, or React',
+  )
 
   check(existsSync(getConfigPath(cwd)), 'components.json exists', 'Run `nasiui init`')
 
@@ -57,16 +61,32 @@ async function runDoctor(cwd: string) {
       check(true, 'components.json is valid')
 
       const cssPath = join(cwd, config.tailwind.css)
-      check(existsSync(cssPath), `Tailwind CSS file: ${config.tailwind.css}`, 'Create or update the CSS path in components.json')
+      check(
+        existsSync(cssPath),
+        `Tailwind CSS file: ${config.tailwind.css}`,
+        'Create or update the CSS path in components.json',
+      )
 
       const utilsPath = join(cwd, config.aliases.utils.replace(/^@\//, '') + '.ts')
-      check(existsSync(utilsPath), `Utils file: ${config.aliases.utils}`, 'Run `nasiui init` or create lib/utils.ts')
+      check(
+        existsSync(utilsPath),
+        `Utils file: ${config.aliases.utils}`,
+        'Run `nasiui init` or create lib/utils.ts',
+      )
 
       const paths = await readTsConfigPaths(cwd)
       const hasAlias = Object.keys(paths).some((key) => key.startsWith('@/'))
-      check(hasAlias || project.framework === 'vite', 'tsconfig path aliases (@/*)', 'Add `"paths": { "@/*": ["./*"] }` to tsconfig.json')
+      check(
+        hasAlias || project.framework === 'vite',
+        'tsconfig path aliases (@/*)',
+        'Add `"paths": { "@/*": ["./*"] }` to tsconfig.json',
+      )
     } catch (error) {
-      check(false, 'components.json is valid', error instanceof Error ? error.message : 'Fix components.json')
+      check(
+        false,
+        'components.json is valid',
+        error instanceof Error ? error.message : 'Fix components.json',
+      )
     }
   }
 

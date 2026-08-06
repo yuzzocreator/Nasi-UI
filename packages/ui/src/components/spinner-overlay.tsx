@@ -25,14 +25,14 @@ export function SpinnerOverlay({
       aria-live="polite"
       aria-label={label}
       className={cn(
-        'flex flex-col items-center justify-center gap-3 bg-background/80 backdrop-blur-sm',
+        'bg-background/80 flex flex-col items-center justify-center gap-3 backdrop-blur-sm',
         fullScreen ? 'fixed inset-0 z-50' : 'absolute inset-0 z-10 rounded-[inherit]',
         className,
       )}
       {...props}
     >
       <Spinner className="h-8 w-8" />
-      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-muted-foreground text-sm">{label}</span>
     </div>
   )
 }

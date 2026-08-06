@@ -15,13 +15,10 @@ export interface StatsProps extends React.HTMLAttributes<HTMLDivElement> {
 
 function Stats({ className, items, ...props }: StatsProps) {
   return (
-    <div
-      className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-4', className)}
-      {...props}
-    >
+    <div className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-4', className)} {...props}>
       {items.map((item) => (
-        <div key={item.label} className="rounded-xl border bg-card p-6 shadow-sm">
-          <p className="text-sm text-muted-foreground">{item.label}</p>
+        <div key={item.label} className="bg-card rounded-xl border p-6 shadow-sm">
+          <p className="text-muted-foreground text-sm">{item.label}</p>
           <p className="mt-2 text-3xl font-bold tracking-tight">
             {typeof item.value === 'number' ? formatNumber(item.value) : item.value}
           </p>

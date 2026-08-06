@@ -67,14 +67,14 @@ function ToastViewport({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-0 right-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:max-w-[420px]"
+      className="pointer-events-none fixed right-0 bottom-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:max-w-[420px]"
     >
       {toasts.map((t) => (
         <div
           key={t.id}
           role="status"
           className={cn(
-            'pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border bg-background p-4 shadow-lg transition-all',
+            'bg-background pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border p-4 shadow-lg transition-all',
             t.variant === 'destructive' && 'border-destructive/50 text-destructive',
             t.variant === 'success' && 'border-success/50',
           )}
@@ -82,13 +82,13 @@ function ToastViewport({
           <div className="grid flex-1 gap-1">
             {t.title ? <p className="text-sm font-semibold">{t.title}</p> : null}
             {t.description ? (
-              <p className="text-sm text-muted-foreground">{t.description}</p>
+              <p className="text-muted-foreground text-sm">{t.description}</p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={() => onDismiss(t.id)}
-            className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring"
+            className="focus:ring-ring rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:outline-none"
             aria-label="Dismiss"
           >
             <X className="h-4 w-4" />

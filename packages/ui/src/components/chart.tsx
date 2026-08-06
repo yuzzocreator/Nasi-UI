@@ -77,7 +77,7 @@ function Chart({
           </>
         ) : null}
       </svg>
-      <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+      <div className="text-muted-foreground mt-2 flex justify-between text-xs">
         {data.map((d) => (
           <span key={d.label} className="truncate">
             {d.label}

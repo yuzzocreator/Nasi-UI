@@ -1,13 +1,13 @@
 export type Preset = {
-  id: string;
-  name: string;
-  code: string;
-};
+  id: string
+  name: string
+  code: string
+}
 
 export const presets: Preset[] = [
   {
-    id: "button",
-    name: "Button",
+    id: 'button',
+    name: 'Button',
     code: `export default function Preview() {
   const { Button } = UI;
 
@@ -23,8 +23,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "card",
-    name: "Card",
+    id: 'card',
+    name: 'Card',
     code: `export default function Preview() {
   const { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } = UI;
 
@@ -48,8 +48,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "hero",
-    name: "Hero",
+    id: 'hero',
+    name: 'Hero',
     code: `export default function Preview() {
   const { Badge, Button } = UI;
 
@@ -74,8 +74,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "pricing",
-    name: "Pricing",
+    id: 'pricing',
+    name: 'Pricing',
     code: `export default function Preview() {
   const { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } = UI;
 
@@ -111,8 +111,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "login",
-    name: "Login form",
+    id: 'login',
+    name: 'Login form',
     code: `export default function Preview() {
   const { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } = UI;
 
@@ -141,8 +141,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "dashboard",
-    name: "Dashboard",
+    id: 'dashboard',
+    name: 'Dashboard',
     code: `export default function Preview() {
   const { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } = UI;
 
@@ -179,8 +179,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "signup",
-    name: "Signup form",
+    id: 'signup',
+    name: 'Signup form',
     code: `export default function Preview() {
   const { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } = UI;
 
@@ -210,8 +210,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "data-table",
-    name: "Data table",
+    id: 'data-table',
+    name: 'Data table',
     code: `export default function Preview() {
   const { Badge } = UI;
 
@@ -248,8 +248,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "carousel",
-    name: "Carousel",
+    id: 'carousel',
+    name: 'Carousel',
     code: `export default function Preview() {
   const { Button, Card, CardContent } = UI;
   const [index, setIndex] = React.useState(0);
@@ -311,8 +311,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "split-pane",
-    name: "Split pane",
+    id: 'split-pane',
+    name: 'Split pane',
     code: `export default function Preview() {
   const [split, setSplit] = React.useState(50);
   const dragging = React.useRef(false);
@@ -353,8 +353,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "admin-shell",
-    name: "Admin shell",
+    id: 'admin-shell',
+    name: 'Admin shell',
     code: `export default function Preview() {
   const { Button, Card, CardContent, CardHeader, CardTitle, Input } = UI;
 
@@ -403,8 +403,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "metric-cards",
-    name: "Metric cards",
+    id: 'metric-cards',
+    name: 'Metric cards',
     code: `export default function Preview() {
   const { Card, CardContent, CardHeader, CardTitle } = UI;
 
@@ -434,8 +434,8 @@ export const presets: Preset[] = [
 }`,
   },
   {
-    id: "form-inputs",
-    name: "Form inputs",
+    id: 'form-inputs',
+    name: 'Form inputs',
     code: `export default function Preview() {
   const { Input, Button, Badge } = UI;
   const [tags, setTags] = React.useState(["design", "react"]);
@@ -471,8 +471,8 @@ export const presets: Preset[] = [
   );
 }`,
   },
-];
+]
 
 export function getPreset(id: string) {
-  return presets.find((preset) => preset.id === id) ?? presets[0]!;
+  return presets.find((preset) => preset.id === id) ?? presets[0]!
 }

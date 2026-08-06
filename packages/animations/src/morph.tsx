@@ -22,31 +22,20 @@ export function MorphingShapes({
   className,
   shapeClassName,
   count = 3,
-  colors = [
-    'bg-teal-400/20',
-    'bg-blue-400/15',
-    'bg-purple-400/15',
-  ],
+  colors = ['bg-teal-400/20', 'bg-blue-400/15', 'bg-purple-400/15'],
 }: MorphingShapesProps) {
   const reduced = useReducedMotion()
   const shapes = Array.from({ length: Math.min(count, colors.length) })
 
   return (
     <div
-      className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden',
-        className,
-      )}
+      className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}
       aria-hidden
     >
       {shapes.map((_, index) => (
         <motion.div
           key={index}
-          className={cn(
-            'absolute h-64 w-64 blur-2xl',
-            colors[index],
-            shapeClassName,
-          )}
+          className={cn('absolute h-64 w-64 blur-2xl', colors[index], shapeClassName)}
           animate={
             reduced
               ? undefined

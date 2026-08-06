@@ -57,7 +57,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
-        <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
+        <div className="text-muted-foreground grid grid-cols-7 gap-1 text-center text-xs">
           {WEEKDAYS.map((d) => (
             <div key={d} className="py-1 font-medium">
               {d}
@@ -76,7 +76,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                 disabled={isDisabled}
                 onClick={() => onSelect?.(date)}
                 className={cn(
-                  'h-9 w-9 rounded-md text-sm transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-40',
+                  'hover:bg-accent focus:ring-ring h-9 w-9 rounded-md text-sm transition-colors focus:ring-2 focus:outline-none disabled:opacity-40',
                   isSelected && 'bg-primary text-primary-foreground hover:bg-primary/90',
                 )}
               >

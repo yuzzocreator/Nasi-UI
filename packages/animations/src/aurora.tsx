@@ -12,20 +12,13 @@ export interface AuroraBackgroundProps {
 export function AuroraBackground({
   className,
   blobClassName,
-  colors = [
-    'bg-teal-400/30',
-    'bg-violet-400/25',
-    'bg-sky-400/20',
-  ],
+  colors = ['bg-teal-400/30', 'bg-violet-400/25', 'bg-sky-400/20'],
 }: AuroraBackgroundProps) {
   const reduced = useReducedMotion()
 
   return (
     <div
-      className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden',
-        className,
-      )}
+      className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}
       aria-hidden
     >
       {[0, 1, 2].map((index) => (

@@ -57,7 +57,7 @@ const Sidebar = React.forwardRef<HTMLElement, React.ComponentProps<'aside'>>(
         ref={ref}
         data-collapsed={collapsed}
         className={cn(
-          'flex h-svh shrink-0 flex-col border-r bg-card transition-[width] duration-200',
+          'bg-card flex h-svh shrink-0 flex-col border-r transition-[width] duration-200',
           collapsed ? 'w-16' : 'w-64',
           isMobile && 'fixed inset-y-0 left-0 z-40 w-64 shadow-lg',
           className,
@@ -108,8 +108,8 @@ const SidebarNavItem = React.forwardRef<
   <a
     ref={ref}
     className={cn(
-      'flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-      active && 'bg-accent font-medium text-accent-foreground',
+      'hover:bg-accent hover:text-accent-foreground flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors',
+      active && 'bg-accent text-accent-foreground font-medium',
       className,
     )}
     {...props}

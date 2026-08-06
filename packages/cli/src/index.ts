@@ -17,9 +17,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 async function getVersion() {
   try {
-    const pkg = JSON.parse(
-      await readFile(join(__dirname, '..', 'package.json'), 'utf8'),
-    ) as { version: string }
+    const pkg = JSON.parse(await readFile(join(__dirname, '..', 'package.json'), 'utf8')) as {
+      version: string
+    }
     return pkg.version
   } catch {
     return '0.0.0'

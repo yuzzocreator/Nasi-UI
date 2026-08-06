@@ -1,17 +1,17 @@
-import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { footerLinks, siteConfig } from "@/lib/site-config";
+import Link from 'next/link'
+import { Logo } from '@/components/logo'
+import { footerLinks, siteConfig } from '@/lib/site-config'
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60">
+    <footer className="border-border/60 border-t">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex">
               <Logo size={28} />
             </Link>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{siteConfig.description}</p>
+            <p className="text-muted-foreground mt-3 max-w-xs text-sm">{siteConfig.description}</p>
           </div>
 
           <div>
@@ -21,7 +21,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -37,7 +37,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -55,7 +55,7 @@ export function SiteFooter() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                   >
                     {link.label}
                   </a>
@@ -65,20 +65,20 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-8 sm:flex-row">
-          <p className="text-xs text-muted-foreground">
+        <div className="border-border/60 mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row">
+          <p className="text-muted-foreground text-xs">
             © {new Date().getFullYear()} {siteConfig.name}. Open source under MIT.
           </p>
           <div className="flex gap-4">
-            <Link href="/changelog" className="text-xs text-muted-foreground hover:text-foreground">
+            <Link href="/changelog" className="text-muted-foreground hover:text-foreground text-xs">
               Changelog
             </Link>
-            <Link href="/pricing" className="text-xs text-muted-foreground hover:text-foreground">
+            <Link href="/pricing" className="text-muted-foreground hover:text-foreground text-xs">
               Pricing
             </Link>
           </div>
         </div>
       </div>
     </footer>
-  );
+  )
 }

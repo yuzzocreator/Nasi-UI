@@ -32,12 +32,7 @@ const sizeStyles: Record<ButtonSize, React.CSSProperties> = {
   lg: { padding: '12px 20px', fontSize: 16 },
 }
 
-export function Button({
-  variant = 'default',
-  size = 'default',
-  style,
-  ...props
-}: ButtonProps) {
+export function Button({ variant = 'default', size = 'default', style, ...props }: ButtonProps) {
   return (
     <button
       style={{

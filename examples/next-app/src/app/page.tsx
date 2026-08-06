@@ -19,7 +19,15 @@ export default function HomePage() {
       }}
     >
       <div style={{ maxWidth: 480, textAlign: 'center' }}>
-        <p style={{ color: '#0f766e', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 12 }}>
+        <p
+          style={{
+            color: '#0f766e',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            fontSize: 12,
+          }}
+        >
           NasiUI Example
         </p>
         <h1 style={{ fontSize: 36, fontWeight: 700, marginTop: 12, letterSpacing: '-0.02em' }}>
@@ -29,7 +37,15 @@ export default function HomePage() {
           This example ships a minimal Button component you can copy into any Next.js project — no
           monorepo dependencies required.
         </p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 24, flexWrap: 'wrap' }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: 12,
+            justifyContent: 'center',
+            marginTop: 24,
+            flexWrap: 'wrap',
+          }}
+        >
           <Button>Get started</Button>
           <Button variant="outline">Documentation</Button>
           <Button variant="ghost" size="sm">

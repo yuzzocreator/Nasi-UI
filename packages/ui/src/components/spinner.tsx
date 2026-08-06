@@ -9,7 +9,7 @@ export interface SpinnerProps extends React.SVGAttributes<SVGElement> {
 function Spinner({ className, size = 16, ...props }: SpinnerProps) {
   return (
     <Loader2
-      className={cn('animate-spin text-muted-foreground', className)}
+      className={cn('text-muted-foreground animate-spin', className)}
       size={size}
       {...props}
     />

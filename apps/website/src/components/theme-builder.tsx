@@ -1,32 +1,32 @@
-"use client";
+'use client'
 
-import { Copy, Download } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Copy, Download } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 
 type ThemeConfig = {
-  primary: string;
-  background: string;
-  foreground: string;
-  radius: string;
-};
+  primary: string
+  background: string
+  foreground: string
+  radius: string
+}
 
 const defaultTheme: ThemeConfig = {
-  primary: "#3b82f6",
-  background: "#0a0a0f",
-  foreground: "#fafafa",
-  radius: "0.5rem",
-};
+  primary: '#3b82f6',
+  background: '#0a0a0f',
+  foreground: '#fafafa',
+  radius: '0.5rem',
+}
 
 export function ThemeBuilder() {
-  const [theme, setTheme] = useState<ThemeConfig>(defaultTheme);
-  const [copied, setCopied] = useState(false);
+  const [theme, setTheme] = useState<ThemeConfig>(defaultTheme)
+  const [copied, setCopied] = useState(false)
 
   const exportJson = useMemo(
     () => ({
-      name: "custom-theme",
+      name: 'custom-theme',
       colors: {
         primary: theme.primary,
         background: theme.background,
@@ -35,46 +35,48 @@ export function ThemeBuilder() {
       radius: theme.radius,
     }),
     [theme],
-  );
+  )
 
   const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(JSON.stringify(exportJson, null, 2));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [exportJson]);
+    await navigator.clipboard.writeText(JSON.stringify(exportJson, null, 2))
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }, [exportJson])
 
   const handleDownload = useCallback(() => {
-    const blob = new Blob([JSON.stringify(exportJson, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "nasiui-theme.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [exportJson]);
+    const blob = new Blob([JSON.stringify(exportJson, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'nasiui-theme.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }, [exportJson])
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <Card className="border-border/60">
         <CardHeader>
           <CardTitle>Customize</CardTitle>
-          <CardDescription>Adjust colors and border radius, then export your theme.</CardDescription>
+          <CardDescription>
+            Adjust colors and border radius, then export your theme.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {(
             [
-              { key: "primary", label: "Primary" },
-              { key: "background", label: "Background" },
-              { key: "foreground", label: "Foreground" },
+              { key: 'primary', label: 'Primary' },
+              { key: 'background', label: 'Background' },
+              { key: 'foreground', label: 'Foreground' },
             ] as const
           ).map(({ key, label }) => (
             <div key={key} className="flex items-center gap-3">
-              <label className="w-24 text-sm text-muted-foreground">{label}</label>
+              <label className="text-muted-foreground w-24 text-sm">{label}</label>
               <input
                 type="color"
                 value={theme[key]}
                 onChange={(e) => setTheme((t) => ({ ...t, [key]: e.target.value }))}
-                className="h-9 w-12 cursor-pointer rounded border border-border bg-transparent"
+                className="border-border h-9 w-12 cursor-pointer rounded border bg-transparent"
               />
               <Input
                 value={theme[key]}
@@ -84,26 +86,24 @@ export function ThemeBuilder() {
             </div>
           ))}
           <div className="flex items-center gap-3">
-            <label className="w-24 text-sm text-muted-foreground">Radius</label>
+            <label className="text-muted-foreground w-24 text-sm">Radius</label>
             <input
               type="range"
               min="0"
               max="1"
               step="0.125"
               value={parseFloat(theme.radius)}
-              onChange={(e) =>
-                setTheme((t) => ({ ...t, radius: `${e.target.value}rem` }))
-              }
+              onChange={(e) => setTheme((t) => ({ ...t, radius: `${e.target.value}rem` }))}
               className="flex-1"
             />
-            <span className="w-16 text-right font-mono text-xs text-muted-foreground">
+            <span className="text-muted-foreground w-16 text-right font-mono text-xs">
               {theme.radius}
             </span>
           </div>
           <div className="flex gap-2 pt-2">
             <Button size="sm" onClick={handleCopy}>
               <Copy className="h-3.5 w-3.5" />
-              {copied ? "Copied!" : "Copy JSON"}
+              {copied ? 'Copied!' : 'Copy JSON'}
             </Button>
             <Button size="sm" variant="outline" onClick={handleDownload}>
               <Download className="h-3.5 w-3.5" />
@@ -114,13 +114,13 @@ export function ThemeBuilder() {
       </Card>
 
       <Card
-        className="overflow-hidden border-border/60"
+        className="border-border/60 overflow-hidden"
         style={
           {
-            "--preview-primary": theme.primary,
-            "--preview-bg": theme.background,
-            "--preview-fg": theme.foreground,
-            "--preview-radius": theme.radius,
+            '--preview-primary': theme.primary,
+            '--preview-bg': theme.background,
+            '--preview-fg': theme.foreground,
+            '--preview-radius': theme.radius,
           } as React.CSSProperties
         }
       >
@@ -165,5 +165,5 @@ export function ThemeBuilder() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

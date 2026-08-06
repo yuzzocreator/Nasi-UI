@@ -23,7 +23,10 @@
     },
     "./css/*": "./css/*"
   },
-  "files": ["dist", "css"],
+  "files": [
+    "dist",
+    "css"
+  ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
     "dev": "tsup src/index.ts --format esm --dts --watch",

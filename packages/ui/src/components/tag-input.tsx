@@ -55,7 +55,7 @@ export function TagInput({
   return (
     <div
       className={cn(
-        'flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background px-2 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring',
+        'border-input bg-background focus-within:ring-ring flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1.5 shadow-sm focus-within:ring-2',
         disabled && 'opacity-50',
         className,
       )}
@@ -66,7 +66,7 @@ export function TagInput({
           {!disabled && (
             <button
               type="button"
-              className="rounded-full hover:bg-muted"
+              className="hover:bg-muted rounded-full"
               onClick={() => setTags(tags.filter((t) => t !== tag))}
               aria-label={`Remove ${tag}`}
             >

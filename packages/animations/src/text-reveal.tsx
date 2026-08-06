@@ -29,17 +29,12 @@ export function TextReveal({
   ...props
 }: TextRevealProps) {
   const reduced = useReducedMotion()
-  const segments =
-    mode === 'words'
-      ? text.split(/(\s+)/)
-      : Array.from(text)
+  const segments = mode === 'words' ? text.split(/(\s+)/) : Array.from(text)
 
   const containerVariants = {
     hidden: {},
     visible: {
-      transition: reduced
-        ? { duration: 0 }
-        : { staggerChildren: stagger, delayChildren: delay },
+      transition: reduced ? { duration: 0 } : { staggerChildren: stagger, delayChildren: delay },
     },
   }
 
@@ -71,10 +66,7 @@ export function TextReveal({
         return (
           <motion.span
             key={`${segment}-${index}`}
-            className={cn(
-              'inline-block',
-              mode === 'words' ? wordClassName : charClassName,
-            )}
+            className={cn('inline-block', mode === 'words' ? wordClassName : charClassName)}
             variants={itemVariants}
             transition={getTransition('default', reduced ?? false)}
             aria-hidden

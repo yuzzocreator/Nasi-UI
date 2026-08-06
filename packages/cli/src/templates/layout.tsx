@@ -14,12 +14,7 @@ const sizeMap = {
 }
 
 export function Container({ size = 'lg', className, ...props }: ContainerProps) {
-  return (
-    <div
-      className={cn('mx-auto w-full px-4 sm:px-6', sizeMap[size], className)}
-      {...props}
-    />
-  )
+  return <div className={cn('mx-auto w-full px-4 sm:px-6', sizeMap[size], className)} {...props} />
 }
 
 export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -76,7 +71,12 @@ const colsMap = {
 export function Grid({ cols = 2, gap = 'md', className, ...props }: GridProps) {
   return (
     <div
-      className={cn('grid', colsMap[cols], gap === 'sm' ? 'gap-2' : gap === 'lg' ? 'gap-6' : 'gap-4', className)}
+      className={cn(
+        'grid',
+        colsMap[cols],
+        gap === 'sm' ? 'gap-2' : gap === 'lg' ? 'gap-6' : 'gap-4',
+        className,
+      )}
       {...props}
     />
   )

@@ -45,10 +45,10 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         </div>
         {strength && (
           <div className="flex items-center gap-2">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
               <div className={cn('h-full w-2/3 rounded-full', strength.className)} />
             </div>
-            <span className="text-xs text-muted-foreground">{strength.label}</span>
+            <span className="text-muted-foreground text-xs">{strength.label}</span>
           </div>
         )}
       </div>

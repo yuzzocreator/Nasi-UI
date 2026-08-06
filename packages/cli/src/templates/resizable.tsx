@@ -173,7 +173,7 @@ export function ResizableHandle({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       className={cn(
-        'relative z-10 flex shrink-0 touch-none select-none bg-border',
+        'bg-border relative z-10 flex shrink-0 touch-none select-none',
         direction === 'horizontal'
           ? 'w-px cursor-col-resize items-center'
           : 'h-px cursor-row-resize justify-center',
@@ -184,7 +184,7 @@ export function ResizableHandle({
       {withHandle && (
         <div
           className={cn(
-            'rounded-sm border bg-border',
+            'bg-border rounded-sm border',
             direction === 'horizontal' ? 'h-8 w-1' : 'h-1 w-8',
           )}
         />

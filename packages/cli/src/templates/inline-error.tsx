@@ -13,7 +13,7 @@ export function InlineError({ message, className, children, ...props }: InlineEr
   return (
     <p
       role="alert"
-      className={cn('flex items-center gap-1.5 text-sm text-destructive', className)}
+      className={cn('text-destructive flex items-center gap-1.5 text-sm', className)}
       {...props}
     >
       <AlertCircle className="h-3.5 w-3.5 shrink-0" />

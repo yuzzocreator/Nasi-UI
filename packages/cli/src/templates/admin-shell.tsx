@@ -47,10 +47,10 @@ function AdminShell({
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
 
   return (
-    <div className={cn('flex min-h-svh w-full bg-background', className)} {...props}>
+    <div className={cn('bg-background flex min-h-svh w-full', className)} {...props}>
       <aside
         className={cn(
-          'flex shrink-0 flex-col border-r bg-background transition-[width] duration-200',
+          'bg-background flex shrink-0 flex-col border-r transition-[width] duration-200',
           sidebarOpen ? 'w-64' : 'w-0 overflow-hidden border-r-0',
         )}
       >
@@ -75,7 +75,7 @@ function AdminShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur">
+        <header className="bg-background/95 sticky top-0 z-30 flex h-14 items-center gap-4 border-b px-4 backdrop-blur">
           <Button
             variant="ghost"
             size="sm"
@@ -86,12 +86,15 @@ function AdminShell({
           </Button>
           <div className="flex flex-1 items-center gap-2">
             {breadcrumbs.length > 0 ? (
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground">
+              <nav
+                aria-label="Breadcrumb"
+                className="text-muted-foreground flex items-center gap-1 text-sm"
+              >
                 {breadcrumbs.map((crumb, index) => (
                   <React.Fragment key={`${crumb.label}-${index}`}>
                     {index > 0 ? <span>/</span> : null}
                     {index === breadcrumbs.length - 1 ? (
-                      <span className="font-medium text-foreground">{crumb.label}</span>
+                      <span className="text-foreground font-medium">{crumb.label}</span>
                     ) : (
                       <a href={crumb.href ?? '#'} className="hover:text-foreground">
                         {crumb.label}
@@ -106,7 +109,7 @@ function AdminShell({
           </div>
           {showSearch && (
             <div className="relative hidden max-w-xs flex-1 md:block">
-              <Search className="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
               <Input placeholder="Search…" className="pl-8" />
             </div>
           )}

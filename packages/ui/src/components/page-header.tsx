@@ -25,7 +25,13 @@ export function PageHeader({
   ...props
 }: PageHeaderProps) {
   return (
-    <div className={cn('flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-center sm:justify-between', className)} {...props}>
+    <div
+      className={cn(
+        'flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-center sm:justify-between',
+        className,
+      )}
+      {...props}
+    >
       <div className="space-y-2">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumb>
@@ -47,7 +53,7 @@ export function PageHeader({
         )}
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
+          {description && <p className="text-muted-foreground mt-1 text-sm">{description}</p>}
         </div>
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}

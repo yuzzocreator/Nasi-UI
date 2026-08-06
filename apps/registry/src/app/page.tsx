@@ -5,7 +5,15 @@ export default function HomePage() {
 
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '4rem 1.5rem' }}>
-      <p style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#737373' }}>
+      <p
+        style={{
+          fontSize: 14,
+          fontWeight: 600,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: '#737373',
+        }}
+      >
         NasiUI Registry
       </p>
       <h1 style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.02em', marginTop: 12 }}>
@@ -58,10 +66,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section style={{ marginTop: 48, padding: 24, borderRadius: 12, background: '#171717', color: '#fafafa' }}>
+      <section
+        style={{
+          marginTop: 48,
+          padding: 24,
+          borderRadius: 12,
+          background: '#171717',
+          color: '#fafafa',
+        }}
+      >
         <h2 style={{ fontSize: 18, fontWeight: 600 }}>CLI usage</h2>
         <pre style={{ marginTop: 12, overflow: 'auto', fontSize: 14 }}>
-{`npx @nasiui/cli add button
+          {`npx @nasiui/cli add button
 npx @nasiui/cli add hero --registry http://localhost:3003`}
         </pre>
       </section>

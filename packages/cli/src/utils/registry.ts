@@ -188,7 +188,11 @@ export const REGISTRY: Record<string, RegistryItem> = {
     target: '{alias.ui}/data-table.tsx',
   },
   'login-form': {
-    ...ui('login-form', ['lucide-react'], ['button', 'card', 'input', 'label', 'checkbox', 'separator']),
+    ...ui(
+      'login-form',
+      ['lucide-react'],
+      ['button', 'card', 'input', 'label', 'checkbox', 'separator'],
+    ),
     type: 'ui',
     template: 'login-form.tsx',
     target: '{alias.ui}/login-form.tsx',

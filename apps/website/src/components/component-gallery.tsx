@@ -1,38 +1,34 @@
-"use client";
+'use client'
 
-import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
-import {
-  componentCategories,
-  components,
-  type ComponentItem,
-} from "@/lib/data/components";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { componentCategories, components, type ComponentItem } from '@/lib/data/components'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 
 export function ComponentGallery() {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<string>("All");
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState<string>('All')
 
   const filtered = useMemo(() => {
     return components.filter((item) => {
       const matchesSearch =
-        search === "" ||
+        search === '' ||
         item.name.toLowerCase().includes(search.toLowerCase()) ||
         item.description.toLowerCase().includes(search.toLowerCase()) ||
-        item.tags.some((t) => t.includes(search.toLowerCase()));
-      const matchesCategory = category === "All" || item.category === category;
-      return matchesSearch && matchesCategory;
-    });
-  }, [search, category]);
+        item.tags.some((t) => t.includes(search.toLowerCase()))
+      const matchesCategory = category === 'All' || item.category === category
+      return matchesSearch && matchesCategory
+    })
+  }, [search, category])
 
   return (
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder="Search components..."
             value={search}
@@ -46,10 +42,10 @@ export function ComponentGallery() {
               key={cat}
               onClick={() => setCategory(cat)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm transition-colors",
+                'rounded-md px-3 py-1.5 text-sm transition-colors',
                 category === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
               {cat}
@@ -65,27 +61,27 @@ export function ComponentGallery() {
       </div>
 
       {filtered.length === 0 && (
-        <p className="py-12 text-center text-muted-foreground">No components match your search.</p>
+        <p className="text-muted-foreground py-12 text-center">No components match your search.</p>
       )}
     </div>
-  );
+  )
 }
 
 function ComponentCard({ item }: { item: ComponentItem }) {
   return (
-    <Card className="border-border/60 transition-colors hover:border-primary/30">
+    <Card className="border-border/60 hover:border-primary/30 transition-colors">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base">{item.name}</CardTitle>
           <Badge
             variant={
-              item.status === "stable"
-                ? "success"
-                : item.status === "beta"
-                  ? "warning"
-                  : item.status === "planned"
-                    ? "default"
-                    : "default"
+              item.status === 'stable'
+                ? 'success'
+                : item.status === 'beta'
+                  ? 'warning'
+                  : item.status === 'planned'
+                    ? 'default'
+                    : 'default'
             }
           >
             {item.status}
@@ -104,5 +100,5 @@ function ComponentCard({ item }: { item: ComponentItem }) {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

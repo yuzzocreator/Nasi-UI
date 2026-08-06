@@ -94,17 +94,17 @@ pnpm install
 pnpm dev
 ```
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start all apps in parallel |
-| `pnpm dev:website` | Marketing site (port 3000) |
-| `pnpm dev:docs` | Documentation (port 3001) |
-| `pnpm dev:playground` | Playground (port 3002) |
-| `pnpm dev:registry` | Registry API (port 3003) |
-| `pnpm build` | Build all packages and apps |
-| `pnpm test` | Run unit + CLI smoke tests |
-| `pnpm typecheck` | Type-check the monorepo |
-| `pnpm cli` | Run the NasiUI CLI locally |
+| Command               | Description                 |
+| --------------------- | --------------------------- |
+| `pnpm dev`            | Start all apps in parallel  |
+| `pnpm dev:website`    | Marketing site (port 3000)  |
+| `pnpm dev:docs`       | Documentation (port 3001)   |
+| `pnpm dev:playground` | Playground (port 3002)      |
+| `pnpm dev:registry`   | Registry API (port 3003)    |
+| `pnpm build`          | Build all packages and apps |
+| `pnpm test`           | Run unit + CLI smoke tests  |
+| `pnpm typecheck`      | Type-check the monorepo     |
+| `pnpm cli`            | Run the NasiUI CLI locally  |
 
 Production readiness status: see [PRODUCTION.md](./PRODUCTION.md). Releases use [Changesets](./.changeset).
 
@@ -134,18 +134,18 @@ pnpm --filter @nasiui/registry registry:generate
 
 ## Packages
 
-| Package | Description |
-|---------|-------------|
-| `@nasiui/ui` | Radix-based React components |
-| `@nasiui/cli` | Scaffold projects and add components |
-| `@nasiui/templates` | Template metadata and page structures |
-| `@nasiui/icons` | NasiLogo + curated Lucide re-exports |
-| `@nasiui/ai` | Client-side page generator (template matching) |
-| `@nasiui/themes` | Theme presets and CSS variables |
-| `@nasiui/hooks` | Shared React hooks |
-| `@nasiui/utils` | `cn()` and helpers |
-| `@nasiui/animations` | Motion-powered animation primitives |
-| `nasiui` (VS Code) | Snippets and CLI/docs commands |
+| Package              | Description                                    |
+| -------------------- | ---------------------------------------------- |
+| `@nasiui/ui`         | Radix-based React components                   |
+| `@nasiui/cli`        | Scaffold projects and add components           |
+| `@nasiui/templates`  | Template metadata and page structures          |
+| `@nasiui/icons`      | NasiLogo + curated Lucide re-exports           |
+| `@nasiui/ai`         | Client-side page generator (template matching) |
+| `@nasiui/themes`     | Theme presets and CSS variables                |
+| `@nasiui/hooks`      | Shared React hooks                             |
+| `@nasiui/utils`      | `cn()` and helpers                             |
+| `@nasiui/animations` | Motion-powered animation primitives            |
+| `nasiui` (VS Code)   | Snippets and CLI/docs commands                 |
 
 ## AI page builder
 

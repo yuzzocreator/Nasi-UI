@@ -6,7 +6,10 @@ import { cn } from '../lib/cn'
 import { Button } from './button'
 import { Input } from './input'
 
-export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> {
+export interface NumberInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'onChange' | 'value' | 'type'
+> {
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void

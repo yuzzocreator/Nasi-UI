@@ -22,7 +22,14 @@ export function NasiLogoMark({ size = 32, className, ...props }: NasiLogoMarkPro
       {...props}
     >
       <defs>
-        <linearGradient id={gradientId} x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={gradientId}
+          x1="4"
+          y1="4"
+          x2="28"
+          y2="28"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop stopColor="#3B82F6" />
           <stop offset="1" stopColor="#6366F1" />
         </linearGradient>

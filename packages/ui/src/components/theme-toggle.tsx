@@ -12,10 +12,7 @@ export interface ThemeToggleProps {
 }
 
 function ThemeToggle({ className, storageKey = 'nasiui-theme' }: ThemeToggleProps) {
-  const [theme, setTheme, hydrated] = useLocalStorage<'light' | 'dark'>(
-    storageKey,
-    'light',
-  )
+  const [theme, setTheme, hydrated] = useLocalStorage<'light' | 'dark'>(storageKey, 'light')
 
   React.useEffect(() => {
     if (!hydrated) return

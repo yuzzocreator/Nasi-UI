@@ -11,11 +11,7 @@ describe('Banner', () => {
 
   it('can be dismissed', async () => {
     const user = userEvent.setup()
-    render(
-      <Banner dismissible>
-        Dismiss me
-      </Banner>,
-    )
+    render(<Banner dismissible>Dismiss me</Banner>)
 
     await user.click(screen.getByRole('button', { name: 'Dismiss' }))
     expect(screen.queryByText('Dismiss me')).not.toBeInTheDocument()

@@ -64,12 +64,12 @@ export function MultiSelect({
                 {selected.slice(0, maxDisplay).map((opt) => (
                   <span
                     key={opt.value}
-                    className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
+                    className="bg-secondary text-secondary-foreground inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium"
                   >
                     {opt.label}
                     <button
                       type="button"
-                      className="rounded-full hover:bg-muted"
+                      className="hover:bg-muted rounded-full"
                       onClick={(e) => remove(opt.value, e)}
                       aria-label={`Remove ${opt.label}`}
                     >
@@ -78,7 +78,7 @@ export function MultiSelect({
                   </span>
                 ))}
                 {selected.length > maxDisplay && (
-                  <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+                  <span className="bg-secondary text-secondary-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium">
                     +{selected.length - maxDisplay}
                   </span>
                 )}
@@ -97,7 +97,7 @@ export function MultiSelect({
                 key={opt.value}
                 type="button"
                 className={cn(
-                  'relative flex w-full cursor-pointer select-none items-center rounded-md px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground',
+                  'hover:bg-accent hover:text-accent-foreground relative flex w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-sm outline-none select-none',
                   isSelected && 'bg-accent',
                 )}
                 onClick={() => toggle(opt.value)}
