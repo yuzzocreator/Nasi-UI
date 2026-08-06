@@ -8,6 +8,7 @@ export default defineConfig({
   clean: true,
   dts: true,
   sourcemap: true,
+  external: ['@nasiui/templates'],
   banner: {
     js: '#!/usr/bin/env node',
   },

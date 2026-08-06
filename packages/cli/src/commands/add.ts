@@ -34,7 +34,7 @@ export function createAddCommand() {
   return command
 }
 
-async function runAdd(cwd: string, names: string[], overwrite: boolean) {
+export async function runAdd(cwd: string, names: string[], overwrite: boolean) {
   const config = await loadConfig(cwd)
   const pm = detectPackageManager(cwd)
 

@@ -3,39 +3,30 @@
 import { ArrowRight, Sparkles, Wand2 } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { generatePage, AI_PROMPTS } from "@nasiui/ai";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const demoPrompts = [
-  "A settings page with profile photo upload and notification toggles",
-  "Dashboard with sidebar, stats cards, and a data table",
-  "Login form with email, password, and social auth buttons",
-  "Pricing section with three tiers and feature comparison",
-];
-
-const demoOutput = `export function SettingsPage() {
-  return (
-    <div className="max-w-2xl space-y-6">
-      <ProfileSection />
-      <NotificationToggles />
-      <Button>Save changes</Button>
-    </div>
-  );
-}`;
-
 export function AiBuilderDemo() {
-  const [prompt, setPrompt] = useState(demoPrompts[0] ?? "");
+  const [prompt, setPrompt] = useState(AI_PROMPTS[0]?.prompt ?? "");
   const [generating, setGenerating] = useState(false);
-  const [showOutput, setShowOutput] = useState(false);
+  const [result, setResult] = useState<ReturnType<typeof generatePage> | null>(null);
+
+  const confidenceLabel = useMemo(() => {
+    if (!result) return null;
+    const pct = Math.round(result.confidence * 100);
+    return pct >= 70 ? "High match" : pct >= 45 ? "Good match" : "Exploratory";
+  }, [result]);
 
   const handleGenerate = () => {
     setGenerating(true);
-    setShowOutput(false);
-    setTimeout(() => {
+    setResult(null);
+    window.setTimeout(() => {
+      setResult(generatePage(prompt));
       setGenerating(false);
-      setShowOutput(true);
-    }, 1500);
+    }, 600);
   };
 
   return (
@@ -58,17 +49,17 @@ export function AiBuilderDemo() {
               placeholder="Describe your component..."
             />
             <div className="flex flex-wrap gap-2">
-              {demoPrompts.map((p) => (
+              {AI_PROMPTS.map((item) => (
                 <button
-                  key={p}
-                  onClick={() => setPrompt(p)}
+                  key={item.id}
+                  onClick={() => setPrompt(item.prompt)}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
                 >
-                  {p.slice(0, 40)}...
+                  {item.label}
                 </button>
               ))}
             </div>
-            <Button onClick={handleGenerate} disabled={generating} className="w-full">
+            <Button onClick={handleGenerate} disabled={generating || !prompt.trim()} className="w-full">
               {generating ? "Generating..." : "Generate Component"}
               <ArrowRight className="h-4 w-4" />
             </Button>
@@ -77,18 +68,36 @@ export function AiBuilderDemo() {
 
         <Card className="border-border/60">
           <CardHeader>
-            <CardTitle className="text-base">Output</CardTitle>
-            <CardDescription>NasiUI-compliant React component code.</CardDescription>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-base">Output</CardTitle>
+              {result && confidenceLabel && (
+                <Badge variant="secondary">{confidenceLabel}</Badge>
+              )}
+            </div>
+            <CardDescription>
+              {result
+                ? `${result.title} · template: ${result.templateId}`
+                : "NasiUI-compliant React component code."}
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            {showOutput ? (
-              <motion.pre
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="overflow-x-auto rounded-lg bg-muted/50 p-4 font-mono text-xs leading-relaxed"
-              >
-                {demoOutput}
-              </motion.pre>
+            {result ? (
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  {result.sections.map((section) => (
+                    <Badge key={section.id} variant="outline">
+                      {section.title}
+                    </Badge>
+                  ))}
+                </div>
+                <motion.pre
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="max-h-[360px] overflow-auto rounded-lg bg-muted/50 p-4 font-mono text-xs leading-relaxed"
+                >
+                  {result.source}
+                </motion.pre>
+              </div>
             ) : (
               <div className="flex min-h-[200px] items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
                 {generating ? "Composing from NasiUI primitives..." : "Generated code will appear here"}
@@ -100,11 +109,12 @@ export function AiBuilderDemo() {
 
       <div className="mt-16 text-center">
         <p className="text-sm text-muted-foreground">
-          AI Builder is in early development.{" "}
-          <Link href="/pricing" className="text-primary hover:underline">
-            Join the Pro waitlist
-          </Link>{" "}
-          for early access.
+          <Sparkles className="mr-1 inline h-3.5 w-3.5" />
+          v0.1 uses template matching. Real LLM generation is on the{" "}
+          <Link href="/changelog" className="text-primary hover:underline">
+            roadmap
+          </Link>
+          .
         </p>
       </div>
     </>

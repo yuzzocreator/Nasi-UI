@@ -79,7 +79,13 @@ function ComponentCard({ item }: { item: ComponentItem }) {
           <CardTitle className="text-base">{item.name}</CardTitle>
           <Badge
             variant={
-              item.status === "stable" ? "success" : item.status === "beta" ? "warning" : "default"
+              item.status === "stable"
+                ? "success"
+                : item.status === "beta"
+                  ? "warning"
+                  : item.status === "planned"
+                    ? "default"
+                    : "default"
             }
           >
             {item.status}

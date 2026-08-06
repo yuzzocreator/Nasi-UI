@@ -1,0 +1,54 @@
+---
+title: Combobox
+description: Searchable single-select dropdown built on Popover and Button.
+---
+
+# Combobox
+
+A searchable dropdown for selecting a single option from a list. Filters options as you type.
+
+## Installation
+
+```bash
+npx nasiui add combobox
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import * as React from "react";
+import { Combobox } from "@/components/ui/combobox";
+
+const frameworks = [
+  { value: "next", label: "Next.js" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
+];
+
+export function Demo() {
+  const [value, setValue] = React.useState<string>();
+
+  return (
+    <Combobox
+      options={frameworks}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Select framework…"
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `ComboboxOption[]` | — | List of selectable options |
+| `value` | `string` | — | Currently selected value |
+| `onValueChange` | `(value: string) => void` | — | Called when selection changes |
+| `placeholder` | `string` | `"Select option…"` | Trigger label when nothing selected |
+| `searchPlaceholder` | `string` | `"Search…"` | Search input placeholder |
+| `emptyMessage` | `string` | `"No results found."` | Shown when filter matches nothing |
+| `disabled` | `boolean` | `false` | Disables the combobox |

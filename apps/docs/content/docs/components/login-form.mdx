@@ -1,0 +1,48 @@
+---
+title: Login Form
+description: Ready-made sign-in card with email, password, remember me, and OAuth slots.
+---
+
+# Login Form
+
+A composed login card with email/password fields, optional OAuth buttons, and sign-up link.
+
+## Installation
+
+```bash
+npx nasiui add login-form
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { LoginForm } from "@/components/ui/login-form";
+
+export function Demo() {
+  return (
+    <LoginForm
+      onSubmit={({ email, password, remember }) => {
+        console.log({ email, password, remember });
+      }}
+      onForgotPassword={() => console.log("Forgot password")}
+      onSignUp={() => console.log("Sign up")}
+      onOAuth={(provider) => console.log("OAuth", provider)}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Sign in"` | Card heading |
+| `description` | `string` | — | Subtitle under the title |
+| `onSubmit` | `(values) => void` | — | Called with email, password, remember |
+| `onForgotPassword` | `() => void` | — | Shows forgot-password link when set |
+| `onSignUp` | `() => void` | — | Shows sign-up footer when set |
+| `onOAuth` | `(provider) => void` | — | Enables OAuth buttons when set |
+| `loading` | `boolean` | `false` | Disables submit and shows loading text |
+| `showOAuth` | `boolean` | `true` | Toggle OAuth section visibility |

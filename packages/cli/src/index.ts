@@ -9,6 +9,7 @@ import { createInitCommand } from './commands/init.js'
 import { createListCommand } from './commands/list.js'
 import { createRemoveCommand } from './commands/remove.js'
 import { createUpdateCommand } from './commands/update.js'
+import { createTemplatesCommand } from './commands/templates.js'
 import { createUpgradeCommand } from './commands/upgrade.js'
 import { handleError } from './utils/logger.js'
 
@@ -38,6 +39,7 @@ async function main() {
   program.addCommand(createRemoveCommand())
   program.addCommand(createUpdateCommand())
   program.addCommand(createDoctorCommand())
+  program.addCommand(createTemplatesCommand())
   program.addCommand(createUpgradeCommand())
   program.addCommand(createDiffCommand())
   program.addCommand(createListCommand())

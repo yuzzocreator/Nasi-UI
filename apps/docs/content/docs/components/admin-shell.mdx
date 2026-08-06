@@ -1,0 +1,61 @@
+---
+title: Admin Shell
+description: Dashboard layout block with collapsible sidebar, header, breadcrumbs, and content area.
+---
+
+# Admin Shell
+
+A composed admin layout with sidebar navigation, top header, search, and a main content slot.
+
+## Installation
+
+```bash
+npx nasiui add admin-shell
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { AdminShell } from "@/components/blocks/admin-shell";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export function Demo() {
+  return (
+    <AdminShell
+      brand="Acme SaaS"
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dashboard" }]}
+      nav={[
+        { label: "Overview", href: "/dashboard", active: true },
+        { label: "Analytics", href: "/analytics" },
+        { label: "Settings", href: "/settings" },
+      ]}
+    >
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <CardTitle>Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-bold">$12,450</p>
+          </CardContent>
+        </Card>
+      </div>
+    </AdminShell>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `brand` | `ReactNode` | `"NasiUI"` | Sidebar brand label |
+| `title` | `string` | `"Dashboard"` | Header title when no breadcrumbs |
+| `nav` | `AdminNavItem[]` | — | Sidebar navigation items |
+| `breadcrumbs` | `{ label, href? }[]` | `[]` | Header breadcrumb trail |
+| `showSearch` | `boolean` | `true` | Show search input in header |
+| `showNotifications` | `boolean` | `true` | Show notifications button |
+| `user` | `ReactNode` | — | User avatar or menu slot |
+| `sidebarFooter` | `ReactNode` | — | Optional sidebar footer content |

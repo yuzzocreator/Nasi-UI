@@ -1,0 +1,48 @@
+---
+title: Search Input
+description: Input field with search icon and optional clear button.
+---
+
+# Search Input
+
+An input styled for search with a leading icon and optional clear button when text is present.
+
+## Installation
+
+```bash
+npx nasiui add search-input
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import * as React from "react";
+import { SearchInput } from "@/components/ui/search-input";
+
+export function Demo() {
+  const [query, setQuery] = React.useState("");
+
+  return (
+    <SearchInput
+      placeholder="Search…"
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+      onClear={() => setQuery("")}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled input value |
+| `onChange` | `ChangeEventHandler` | — | Standard input change handler |
+| `onClear` | `() => void` | — | Called when clear button is clicked |
+| `showClear` | `boolean` | `true` | Show clear button when value is non-empty |
+| `placeholder` | `string` | — | Input placeholder text |
+
+Extends all [Input](/docs/components/input) props except `type`.

@@ -1,0 +1,48 @@
+---
+title: Carousel
+description: Swipeable carousel with autoplay, pagination dots, and prev/next controls.
+---
+
+# Carousel
+
+A lightweight carousel for cycling through slides with optional autoplay and navigation controls.
+
+## Installation
+
+```bash
+npx nasiui add carousel
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { Carousel, CarouselItem } from "@/components/ui/carousel";
+
+export function Demo() {
+  return (
+    <Carousel className="max-w-lg rounded-xl border">
+      <CarouselItem>
+        <div className="flex h-48 items-center justify-center bg-muted">Slide 1</div>
+      </CarouselItem>
+      <CarouselItem>
+        <div className="flex h-48 items-center justify-center bg-muted/70">Slide 2</div>
+      </CarouselItem>
+      <CarouselItem>
+        <div className="flex h-48 items-center justify-center bg-muted/50">Slide 3</div>
+      </CarouselItem>
+    </Carousel>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `autoplay` | `boolean` | `false` | Auto-advance slides |
+| `interval` | `number` | `5000` | Autoplay interval in ms |
+| `loop` | `boolean` | `true` | Wrap from last to first slide |
+| `showControls` | `boolean` | `true` | Show prev/next buttons |
+| `showDots` | `boolean` | `true` | Show pagination dots |

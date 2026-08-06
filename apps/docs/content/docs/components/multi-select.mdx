@@ -1,0 +1,53 @@
+---
+title: Multi Select
+description: Multi-value dropdown with removable chips and checkbox-style selection.
+---
+
+# Multi Select
+
+Select multiple options from a dropdown. Selected values appear as removable chips in the trigger.
+
+## Installation
+
+```bash
+npx nasiui add multi-select
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import * as React from "react";
+import { MultiSelect } from "@/components/ui/multi-select";
+
+const tags = [
+  { value: "react", label: "React" },
+  { value: "vue", label: "Vue" },
+  { value: "svelte", label: "Svelte" },
+];
+
+export function Demo() {
+  const [value, setValue] = React.useState<string[]>([]);
+
+  return (
+    <MultiSelect
+      options={tags}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Select tags…"
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `MultiSelectOption[]` | — | List of selectable options |
+| `value` | `string[]` | `[]` | Currently selected values |
+| `onValueChange` | `(value: string[]) => void` | — | Called when selection changes |
+| `placeholder` | `string` | `"Select items…"` | Trigger label when nothing selected |
+| `maxDisplay` | `number` | `2` | Max chips shown before "+N" overflow |
+| `disabled` | `boolean` | `false` | Disables the multi-select |

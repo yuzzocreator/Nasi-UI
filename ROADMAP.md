@@ -21,11 +21,15 @@ The initial release establishes the core platform:
 
 ## v0.2 — Component expansion (in progress)
 
-- Implement planned catalog components toward **150+ shipped components**
-- Priority areas: Combobox, MultiSelect, DataTable, Resizable, Toaster variants, auth blocks, chat/AI primitives
-- Expand skeleton, loading, and inline feedback patterns
-- Add admin shell, analytics widgets, and calendar views
-- Registry status field (`stable` / `beta` / `planned`) to distinguish catalog from shipped
+- **6 new components shipped:** Combobox, MultiSelect, DataTable, SearchInput, LoginForm, SignupForm
+- Website catalog synced from `COMPONENT_REGISTRY` (191 entries)
+- Templates gallery synced from `@nasiui/templates` (21 templates)
+- Themes page synced from `@nasiui/themes` (10 presets)
+- AI Builder wired to `@nasiui/ai` `generatePage()`
+- CLI expanded with select, combobox, data-table, login-form, and more templates
+- Playground presets expanded to 8 (dashboard, signup, data-table)
+- Component docs added for combobox, data-table, multi-select, login-form, search-input
+- Continue implementing planned catalog components toward **150+ shipped components**
 
 ## v0.3 — Documentation depth
 

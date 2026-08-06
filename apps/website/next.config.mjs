@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["geist"],
+  transpilePackages: ["geist", "@nasiui/ui", "@nasiui/themes", "@nasiui/templates", "@nasiui/ai"],
   outputFileTracingRoot: path.join(__dirname, "../.."),
 };
 

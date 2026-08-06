@@ -238,6 +238,30 @@ export { RichTextEditor, type RichTextEditorProps } from './components/rich-text
 export { MarkdownEditor, type MarkdownEditorProps } from './components/markdown-editor'
 export { ThemeToggle, type ThemeToggleProps } from './components/theme-toggle'
 
+export { Combobox, type ComboboxOption, type ComboboxProps } from './components/combobox'
+export { MultiSelect, type MultiSelectOption, type MultiSelectProps } from './components/multi-select'
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+} from './components/data-table'
+export { SearchInput, type SearchInputProps } from './components/search-input'
+export { LoginForm, type LoginFormProps } from './components/login-form'
+export { SignupForm, type SignupFormProps } from './components/signup-form'
+
+export {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+  SplitPane,
+  type ResizablePanelGroupProps,
+  type ResizablePanelProps,
+  type ResizableHandleProps,
+  type SplitPaneProps,
+} from './components/resizable'
+export { Carousel, CarouselItem, CarouselContent, type CarouselProps } from './components/carousel'
+export { AdminShell, type AdminShellProps, type AdminNavItem } from './components/admin-shell'
+
 export {
   COMPONENT_REGISTRY,
   getComponentsByCategory,

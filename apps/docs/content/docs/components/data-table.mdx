@@ -1,0 +1,58 @@
+---
+title: Data Table
+description: Sortable, searchable table with built-in pagination.
+---
+
+# Data Table
+
+A higher-level table component with client-side search, column sorting, and pagination.
+
+## Installation
+
+```bash
+npx nasiui add data-table
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+
+type User = { id: string; name: string; email: string };
+
+const columns: DataTableColumn<User>[] = [
+  { id: "name", header: "Name", accessor: (row) => row.name, sortable: true, sortValue: (row) => row.name },
+  { id: "email", header: "Email", accessor: (row) => row.email, sortable: true, sortValue: (row) => row.email },
+];
+
+const users: User[] = [
+  { id: "1", name: "Alice", email: "alice@example.com" },
+  { id: "2", name: "Bob", email: "bob@example.com" },
+];
+
+export function Demo() {
+  return (
+    <DataTable
+      data={users}
+      columns={columns}
+      getRowId={(row) => row.id}
+      searchPlaceholder="Search users…"
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `T[]` | — | Rows to display |
+| `columns` | `DataTableColumn<T>[]` | — | Column definitions |
+| `getRowId` | `(row: T) => string` | — | Unique key for each row |
+| `searchable` | `boolean` | `true` | Show search input |
+| `searchPlaceholder` | `string` | `"Search rows…"` | Search input placeholder |
+| `searchFilter` | `(row, query) => boolean` | — | Custom filter function |
+| `pageSize` | `number` | `10` | Rows per page |
+| `emptyMessage` | `string` | `"No results."` | Shown when no rows match |

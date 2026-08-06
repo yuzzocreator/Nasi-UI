@@ -1,0 +1,60 @@
+---
+title: Resizable
+description: Draggable panel layouts with ResizablePanelGroup, handles, and SplitPane helper.
+---
+
+# Resizable
+
+Build adjustable split layouts with draggable dividers. Includes a convenience `SplitPane` for two-panel views.
+
+## Installation
+
+```bash
+npx nasiui add resizable
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  SplitPane,
+} from "@/components/ui/resizable";
+
+export function Demo() {
+  return (
+    <div className="h-64 w-full max-w-2xl rounded-xl border">
+      <SplitPane
+        defaultSplit={40}
+        left={<div className="flex h-full items-center justify-center p-4">Left panel</div>}
+        right={<div className="flex h-full items-center justify-center p-4">Right panel</div>}
+      />
+    </div>
+  );
+}
+```
+
+## Multi-panel
+
+```tsx
+<ResizablePanelGroup defaultSizes={[25, 50, 25]} className="h-64 rounded-xl border">
+  <ResizablePanel className="p-4">Sidebar</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel className="p-4">Main</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel className="p-4">Inspector</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## Props
+
+| Component | Prop | Description |
+| --- | --- | --- |
+| `ResizablePanelGroup` | `direction` | `"horizontal"` or `"vertical"` |
+| `ResizablePanelGroup` | `defaultSizes` | Initial panel sizes as percentages |
+| `ResizablePanel` | `minSize` | Minimum panel size percentage |
+| `SplitPane` | `defaultSplit` | Initial left/top panel size (default `50`) |

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^0.10.1",
+    "@nasiui/templates": "workspace:*",
     "chalk": "^5.4.1",
     "commander": "^13.1.0",
     "fs-extra": "^11.3.0",

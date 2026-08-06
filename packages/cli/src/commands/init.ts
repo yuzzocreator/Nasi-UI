@@ -15,7 +15,9 @@ import { detectPackageManager, detectProject } from '../utils/detect.js'
 import { CLIError, handleError, logger } from '../utils/logger.js'
 import { runPackageManager } from '../utils/package-manager.js'
 import { BASE_DEPENDENCIES } from '../utils/registry.js'
+import { isScaffoldTemplate, scaffoldTemplate } from '../utils/scaffold.js'
 import { getTransformedTemplate } from '../utils/transform.js'
+import { runAdd } from './add.js'
 
 const DEFAULT_CSS_VARS = `
 @layer base {
@@ -79,10 +81,11 @@ export function createInitCommand() {
   const command = new Command('init')
     .description('Initialize NasiUI in your project')
     .option('-y, --yes', 'Skip confirmation prompts', false)
+    .option('-t, --template <id>', 'Scaffold a starter template (e.g. saas, dashboard, authentication)')
     .option('--cwd <path>', 'Working directory', process.cwd())
-    .action(async (options: { yes: boolean; cwd: string }) => {
+    .action(async (options: { yes: boolean; template?: string; cwd: string }) => {
       try {
-        await runInit(options.cwd, options.yes)
+        await runInit(options.cwd, options.yes, options.template)
       } catch (error) {
         handleError(error)
       }
@@ -91,7 +94,7 @@ export function createInitCommand() {
   return command
 }
 
-async function runInit(cwd: string, yes: boolean) {
+async function runInit(cwd: string, yes: boolean, templateId?: string) {
   p.intro(pc.bgCyan(pc.black(' nasiui init ')))
 
   const project = await detectProject(cwd)
@@ -178,6 +181,35 @@ async function runInit(cwd: string, yes: boolean) {
 
   p.outro(pc.green('NasiUI initialized successfully!'))
   logger.dim('Try: nasiui add button card')
+
+  if (templateId) {
+    if (!isScaffoldTemplate(templateId)) {
+      logger.warn(`No scaffold for "${templateId}". Available: saas, dashboard, authentication`)
+      return
+    }
+
+    const spinner2 = ora(`Scaffolding ${templateId} template`).start()
+    try {
+      const templateComponents: Record<string, string[]> = {
+        saas: ['button', 'card', 'badge', 'input', 'label', 'checkbox', 'separator', 'login-form', 'admin-shell'],
+        dashboard: ['button', 'card', 'badge', 'separator', 'admin-shell'],
+        authentication: ['button', 'card', 'input', 'label', 'checkbox', 'separator', 'login-form'],
+      }
+
+      const components = templateComponents[templateId] ?? []
+      if (components.length > 0) {
+        spinner2.text = `Adding ${components.length} components for ${templateId}…`
+        await runAdd(cwd, components, false)
+      }
+
+      await scaffoldTemplate({ cwd, templateId, config })
+      spinner2.succeed(`Template "${templateId}" scaffolded`)
+      logger.dim(`Open your app and visit the new pages.`)
+    } catch (error) {
+      spinner2.fail(`Failed to scaffold template "${templateId}"`)
+      throw error
+    }
+  }
 }
 
 async function setupUtils(cwd: string, config: ComponentsConfig) {
