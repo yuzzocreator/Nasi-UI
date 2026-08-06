@@ -11,10 +11,10 @@ Not production yet. This checklist tracks the path to **v1.0**.
 - [x] Monorepo builds with Turborepo (`pnpm build`)
 - [x] GitHub Actions CI (build, typecheck, test)
 - [x] Shared Vitest test harness started (`@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli`)
-- [ ] Format check enforced in CI (configured; ~374 files still need Prettier pass)
+- [x] Format check enforced in CI (Prettier pass + `.prettierignore`)
 - [x] CLI smoke tests (`list`, `--help`)
+- [x] Bundle size budgets in CI (`pnpm check:bundle`)
 - [ ] E2E smoke tests for website / docs
-- [ ] Bundle size budgets in CI
 
 ### Packages & publish
 
@@ -27,9 +27,10 @@ Not production yet. This checklist tracks the path to **v1.0**.
 
 ### Quality
 
-- [x] Unit tests for core primitives (Button, Input, Badge, NumberInput, Banner, Rating, MetricCard, …)
+- [x] Unit tests for many stable primitives and blocks
+- [x] Axe a11y smoke tests for Button, Input, Banner, InlineError
 - [ ] Component unit tests for **all** `stable` components
-- [ ] Accessibility audits (axe / WCAG 2.1 AA)
+- [ ] Full accessibility audits (WCAG 2.1 AA)
 - [ ] Visual regression tests (optional)
 - [x] Semver policy documented (see below)
 
@@ -66,6 +67,7 @@ pnpm install
 pnpm build
 pnpm typecheck
 pnpm test
+pnpm check:bundle
 pnpm format:check
 ```
 
