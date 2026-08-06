@@ -16,5 +16,6 @@ package-lock.json
 # Large generated docs builds
 apps/**/.next/**
 
-# VS Code extension lockfile
-packages/vscode-extension/package-lock.json
+**/playwright-report/**
+**/test-results/**
+**/blob-report/**
