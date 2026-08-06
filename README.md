@@ -102,7 +102,11 @@ pnpm dev
 | `pnpm dev:playground` | Playground (port 3002) |
 | `pnpm dev:registry` | Registry API (port 3003) |
 | `pnpm build` | Build all packages and apps |
+| `pnpm test` | Run unit + CLI smoke tests |
+| `pnpm typecheck` | Type-check the monorepo |
 | `pnpm cli` | Run the NasiUI CLI locally |
+
+Production readiness status: see [PRODUCTION.md](./PRODUCTION.md). Releases use [Changesets](./.changeset).
 
 ## Registry
 

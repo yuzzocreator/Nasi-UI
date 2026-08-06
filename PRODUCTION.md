@@ -2,7 +2,7 @@
 
 Honest status of what must be true before treating NasiUI as production-ready for external apps.
 
-## Current stage: **v0.2 → production groundwork**
+## Current stage: **v0.2.1 → production groundwork**
 
 Not production yet. This checklist tracks the path to **v1.0**.
 
@@ -11,25 +11,27 @@ Not production yet. This checklist tracks the path to **v1.0**.
 - [x] Monorepo builds with Turborepo (`pnpm build`)
 - [x] GitHub Actions CI (build, typecheck, test)
 - [x] Shared Vitest test harness started (`@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli`)
-- [ ] Format check enforced (no `continue-on-error`)
-- [ ] E2E smoke tests for website / docs / CLI
+- [ ] Format check enforced in CI (configured; ~374 files still need Prettier pass)
+- [x] CLI smoke tests (`list`, `--help`)
+- [ ] E2E smoke tests for website / docs
 - [ ] Bundle size budgets in CI
 
 ### Packages & publish
 
 - [x] `publishConfig.access = public` on publishable packages
 - [x] Repository metadata on core packages
-- [ ] npm org `@nasiui` created and packages published
-- [ ] Changesets (or equivalent) release workflow
+- [x] Changesets release workflow (`.github/workflows/release.yml`)
+- [ ] npm org `@nasiui` created and packages published (`NPM_TOKEN` secret required)
 - [ ] `npx nasiui` works for external users
 - [ ] Provenance / npm OIDC publishing
 
 ### Quality
 
-- [ ] Component unit tests for all `stable` components
+- [x] Unit tests for core primitives (Button, Input, Badge, NumberInput, Banner, Rating, MetricCard, …)
+- [ ] Component unit tests for **all** `stable` components
 - [ ] Accessibility audits (axe / WCAG 2.1 AA)
 - [ ] Visual regression tests (optional)
-- [ ] Semver policy documented and followed
+- [x] Semver policy documented (see below)
 
 ### Product
 
@@ -38,6 +40,25 @@ Not production yet. This checklist tracks the path to **v1.0**.
 - [ ] Hosted website / docs / registry on production domains
 - [ ] Security review of CLI file writes and registry fetch
 
+## Semver policy
+
+Until **1.0.0**:
+
+- `0.x.y` versions — breaking changes allowed in minor bumps when necessary
+- Prefer patch for fixes, minor for new components/features
+- Document breaking changes in Changesets notes
+- After **1.0.0**: follow strict semver (breaking = major)
+
+## How to release (when npm org + token are ready)
+
+```bash
+pnpm changeset          # record a change
+pnpm version-packages   # bump versions from changesets
+pnpm release            # publish to npm (CI also does this on main)
+```
+
+Set repository secret `NPM_TOKEN` for the Release workflow.
+
 ## How to verify locally
 
 ```bash
@@ -45,11 +66,12 @@ pnpm install
 pnpm build
 pnpm typecheck
 pnpm test
+pnpm format:check
 ```
 
 ## Definition of done for first public beta
 
 1. CI green on `main`
 2. `@nasiui/cli` and core packages published to npm
-3. At least smoke tests for Button, registry resolve, and CLI list
+3. Smoke tests for Button, registry resolve, and CLI list
 4. Docs site deployable and linked from README

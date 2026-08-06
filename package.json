@@ -24,9 +24,13 @@
     "format": "prettier --write \"**/*.{ts,tsx,md,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json,css}\"",
     "registry:build": "turbo run build --filter=@nasiui/registry",
-    "cli": "pnpm --filter @nasiui/cli start"
+    "cli": "pnpm --filter @nasiui/cli start",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.28.1",
     "@types/node": "^22.13.10",
     "prettier": "^3.5.3",
     "prettier-plugin-tailwindcss": "^0.6.11",

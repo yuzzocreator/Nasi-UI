@@ -32,11 +32,12 @@ The initial release establishes the core platform:
 - Continue implementing planned catalog components toward **150+ shipped components**
 - Additional stable components: NumberInput, PasswordInput, TagInput, Rating, Banner, MetricCard, PageHeader, ConfirmDialog, CopyButton, layout primitives, and more
 
-## v0.2.1 — Production groundwork (started)
+## v0.2.1 — Production groundwork (in progress)
 
-- GitHub Actions CI for build, typecheck, and tests
-- Vitest suites for `@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli`
+- GitHub Actions CI for build, typecheck, tests, and format check
+- Vitest suites for `@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli` (including CLI smoke)
 - Publish metadata (`publishConfig`, repository) on core packages
+- Changesets + Release workflow for versioning/publishing
 - Tracking checklist in [PRODUCTION.md](./PRODUCTION.md)
 
 ## v0.3 — Documentation depth
