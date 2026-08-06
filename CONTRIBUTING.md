@@ -28,9 +28,14 @@ pnpm build
 # Type-check
 pnpm typecheck
 
+# Unit tests
+pnpm test
+
 # Format
 pnpm format
 ```
+
+CI runs build, typecheck, and test on every push/PR to `main`. See [PRODUCTION.md](./PRODUCTION.md) for the production checklist.
 
 When adding a component to `@nasiui/ui`:
 

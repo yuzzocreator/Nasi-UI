@@ -30,6 +30,14 @@ The initial release establishes the core platform:
 - Playground presets expanded to 8 (dashboard, signup, data-table)
 - Component docs added for combobox, data-table, multi-select, login-form, search-input
 - Continue implementing planned catalog components toward **150+ shipped components**
+- Additional stable components: NumberInput, PasswordInput, TagInput, Rating, Banner, MetricCard, PageHeader, ConfirmDialog, CopyButton, layout primitives, and more
+
+## v0.2.1 — Production groundwork (started)
+
+- GitHub Actions CI for build, typecheck, and tests
+- Vitest suites for `@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli`
+- Publish metadata (`publishConfig`, repository) on core packages
+- Tracking checklist in [PRODUCTION.md](./PRODUCTION.md)
 
 ## v0.3 — Documentation depth
 

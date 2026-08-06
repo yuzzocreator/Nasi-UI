@@ -5,6 +5,14 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nasiui/nasiui.git",
+    "directory": "packages/hooks"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,15 +27,20 @@
     "build": "tsup src/index.ts --format esm --dts --external react --clean",
     "dev": "tsup src/index.ts --format esm --dts --external react --watch",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "clean": "rimraf dist"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.2.0",
     "@types/react": "^19.0.12",
+    "jsdom": "^26.0.0",
     "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tsup": "^8.4.0",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
   }
 }
