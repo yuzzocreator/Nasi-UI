@@ -14,7 +14,7 @@ Not production yet. This checklist tracks the path to **v1.0**.
 - [x] Format check enforced in CI (Prettier pass + `.prettierignore`)
 - [x] CLI smoke tests (`list`, `--help`)
 - [x] Bundle size budgets in CI (`pnpm check:bundle`)
-- [ ] E2E smoke tests for website / docs
+- [x] E2E smoke tests for website / docs (`pnpm test:e2e`)
 
 ### Packages & publish
 
@@ -67,6 +67,7 @@ pnpm install
 pnpm build
 pnpm typecheck
 pnpm test
+pnpm test:e2e
 pnpm check:bundle
 pnpm format:check
 ```

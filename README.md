@@ -103,6 +103,7 @@ pnpm dev
 | `pnpm dev:registry`   | Registry API (port 3003)    |
 | `pnpm build`          | Build all packages and apps |
 | `pnpm test`           | Run unit + CLI smoke tests  |
+| `pnpm test:e2e`       | Playwright smoke (website + docs) |
 | `pnpm typecheck`      | Type-check the monorepo     |
 | `pnpm cli`            | Run the NasiUI CLI locally  |
 
