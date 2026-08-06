@@ -27,7 +27,8 @@
     "cli": "pnpm --filter @nasiui/cli start",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "check:bundle": "node scripts/check-bundle-size.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.28.1",

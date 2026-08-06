@@ -43,6 +43,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Bundle size budgets
+        run: pnpm check:bundle
+
       - name: Format check
         run: pnpm format:check
-        continue-on-error: true
