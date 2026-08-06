@@ -1,4 +1,5 @@
 export { NasiLogo, type NasiLogoProps } from './nasi-logo'
+export { NasiLogoMark, type NasiLogoMarkProps } from './nasi-logo-mark'
 export {
   iconMap,
   getIcon,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { footerLinks, siteConfig } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -7,11 +8,8 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-                N
-              </span>
-              <span className="text-sm font-semibold">{siteConfig.name}</span>
+            <Link href="/" className="inline-flex">
+              <Logo size={28} />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">{siteConfig.description}</p>
           </div>

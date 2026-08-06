@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HeroVisual } from "@/components/hero-visual";
+import { Logo } from "@/components/logo";
 
 export function Hero() {
   return (
@@ -18,9 +19,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="mb-4 text-sm font-medium tracking-widest text-primary uppercase">
-                NasiUI
-              </p>
+              <Logo size={36} className="mb-5" />
               <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
                 Build interfaces
                 <span className="text-gradient"> worth shipping</span>

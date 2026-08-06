@@ -1,41 +1,47 @@
 import * as React from 'react'
+import { NasiLogoMark } from './nasi-logo-mark'
 
 export interface NasiLogoProps extends React.SVGProps<SVGSVGElement> {
   /** Render wordmark alongside the mark */
   showWordmark?: boolean
+  /** Mark size in pixels when using the combined layout */
+  size?: number
 }
 
-export function NasiLogo({ showWordmark = true, className, ...props }: NasiLogoProps) {
+/**
+ * Full NasiUI logo — logomark with optional wordmark.
+ * For mark-only usage, prefer `NasiLogoMark`.
+ */
+export function NasiLogo({
+  showWordmark = true,
+  size = 28,
+  className,
+  ...props
+}: NasiLogoProps) {
+  if (!showWordmark) {
+    return <NasiLogoMark size={size} className={className} {...props} />
+  }
+
   return (
-    <svg
-      viewBox="0 0 120 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="NasiUI"
-      role="img"
+    <span
       className={className}
-      {...props}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.28 }}
+      role="img"
+      aria-label="NasiUI"
     >
-      <rect x="2" y="4" width="24" height="24" rx="8" fill="currentColor" fillOpacity="0.12" />
-      <path
-        d="M8 22V10l4 8 4-8v12"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {showWordmark ? (
-        <text
-          x="34"
-          y="22"
-          fill="currentColor"
-          fontFamily="system-ui, sans-serif"
-          fontSize="16"
-          fontWeight="600"
-        >
-          NasiUI
-        </text>
-      ) : null}
-    </svg>
+      <NasiLogoMark size={size} />
+      <span
+        style={{
+          fontFamily: 'var(--font-geist-sans, system-ui, sans-serif)',
+          fontSize: size * 0.58,
+          fontWeight: 600,
+          letterSpacing: '-0.03em',
+          lineHeight: 1,
+          color: 'currentColor',
+        }}
+      >
+        Nasi<span style={{ opacity: 0.72 }}>UI</span>
+      </span>
+    </span>
   )
 }

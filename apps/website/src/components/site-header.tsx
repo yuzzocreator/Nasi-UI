@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { navItems, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -17,11 +18,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-              N
-            </span>
-            <span className="text-sm font-semibold tracking-tight">{siteConfig.name}</span>
+          <Link href="/" className="flex items-center">
+            <Logo size={28} />
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
