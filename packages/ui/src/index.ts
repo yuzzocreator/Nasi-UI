@@ -262,6 +262,27 @@ export {
 export { Carousel, CarouselItem, CarouselContent, type CarouselProps } from './components/carousel'
 export { AdminShell, type AdminShellProps, type AdminNavItem } from './components/admin-shell'
 
+export { NumberInput, type NumberInputProps } from './components/number-input'
+export { PasswordInput, type PasswordInputProps } from './components/password-input'
+export { TagInput, type TagInputProps } from './components/tag-input'
+export { Rating, type RatingProps } from './components/rating'
+export { StepNav, type StepNavProps, type StepNavItem } from './components/step-nav'
+export { Banner, type BannerProps } from './components/banner'
+export { CopyButton, type CopyButtonProps } from './components/copy-button'
+export { CodeBlock, type CodeBlockProps } from './components/code-block'
+export { MetricCard, type MetricCardProps } from './components/metric-card'
+export { PageHeader, type PageHeaderProps } from './components/page-header'
+export { Container, Stack, Grid, type ContainerProps, type StackProps, type GridProps } from './components/layout'
+export { StatusDot, type StatusDotProps, type StatusDotVariant } from './components/status-dot'
+export { SpinnerOverlay, type SpinnerOverlayProps } from './components/spinner-overlay'
+export { Newsletter, type NewsletterProps } from './components/newsletter'
+export { LogoCloud, type LogoCloudProps } from './components/logo-cloud'
+export { PhoneInput, type PhoneInputProps } from './components/phone-input'
+export { ImageCompare, type ImageCompareProps } from './components/image-compare'
+export { ConfirmDialog, type ConfirmDialogProps } from './components/confirm-dialog'
+export { List, ListItem, type ListProps, type ListItemProps } from './components/list'
+export { InlineError, type InlineErrorProps } from './components/inline-error'
+
 export {
   COMPONENT_REGISTRY,
   getComponentsByCategory,

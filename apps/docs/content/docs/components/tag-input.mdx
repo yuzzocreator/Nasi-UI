@@ -1,0 +1,26 @@
+---
+title: Tag Input
+description: Tokenized tag entry with comma/enter delimiters and removable chips.
+---
+
+# Tag Input
+
+Add and remove tags with keyboard shortcuts. Supports max tag limits and controlled values.
+
+## Installation
+
+```bash
+npx nasiui add tag-input
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { TagInput } from "@/components/ui/tag-input";
+
+export function Demo() {
+  return <TagInput defaultValue={["react", "typescript"]} placeholder="Add tag…" />;
+}
+```

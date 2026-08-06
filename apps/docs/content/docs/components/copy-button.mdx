@@ -1,0 +1,26 @@
+---
+title: Copy Button
+description: One-click copy-to-clipboard button with copied feedback state.
+---
+
+# Copy Button
+
+Copy text to the clipboard with visual confirmation.
+
+## Installation
+
+```bash
+npx nasiui add copy-button
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { CopyButton } from "@/components/ui/copy-button";
+
+export function Demo() {
+  return <CopyButton value="npx nasiui add button" label="Copy command" />;
+}
+```

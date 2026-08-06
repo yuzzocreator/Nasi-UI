@@ -1,0 +1,31 @@
+---
+title: Banner
+description: Full-width dismissible announcement bar with variants and actions.
+---
+
+# Banner
+
+Display system-wide announcements at the top of your layout with optional dismiss and action slots.
+
+## Installation
+
+```bash
+npx nasiui add banner
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { Banner } from "@/components/ui/banner";
+import { Button } from "@/components/ui/button";
+
+export function Demo() {
+  return (
+    <Banner variant="info" dismissible action={<Button size="sm">Upgrade</Button>}>
+      NasiUI v0.3 is available — see what&apos;s new.
+    </Banner>
+  );
+}
+```

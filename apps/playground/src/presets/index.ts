@@ -402,6 +402,75 @@ export const presets: Preset[] = [
   );
 }`,
   },
+  {
+    id: "metric-cards",
+    name: "Metric cards",
+    code: `export default function Preview() {
+  const { Card, CardContent, CardHeader, CardTitle } = UI;
+
+  const stats = [
+    { label: "Revenue", value: "$12,450", change: "+8.2%", trend: "up" },
+    { label: "Users", value: "1,204", change: "+12%", trend: "up" },
+    { label: "Churn", value: "2.1%", change: "-0.4%", trend: "down" },
+  ];
+
+  return (
+    <div className="grid w-full max-w-2xl gap-3 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <Card key={stat.label}>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">{stat.label}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xl font-bold">{stat.value}</p>
+            <p className={\`mt-1 text-xs \${stat.trend === "up" ? "text-emerald-600" : "text-destructive"}\`}>
+              {stat.change}
+            </p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}`,
+  },
+  {
+    id: "form-inputs",
+    name: "Form inputs",
+    code: `export default function Preview() {
+  const { Input, Button, Badge } = UI;
+  const [tags, setTags] = React.useState(["design", "react"]);
+  const [rating, setRating] = React.useState(4);
+  const [qty, setQty] = React.useState(2);
+
+  return (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <Button variant="outline" size="icon" onClick={() => setQty(Math.max(1, qty - 1))}>-</Button>
+        <Input type="number" value={qty} onChange={(e) => setQty(Number(e.target.value))} className="w-20 text-center" />
+        <Button variant="outline" size="icon" onClick={() => setQty(qty + 1)}>+</Button>
+      </div>
+      <div className="flex flex-wrap gap-1.5 rounded-lg border p-2">
+        {tags.map((tag) => (
+          <Badge key={tag} variant="secondary">{tag}</Badge>
+        ))}
+        <Input placeholder="Add tag…" className="h-7 min-w-[100px] flex-1 border-0 shadow-none" />
+      </div>
+      <div className="flex gap-1">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => setRating(n)}
+            className={\`text-lg \${n <= rating ? "text-amber-400" : "text-muted-foreground/40"}\`}
+          >
+            ★
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}`,
+  },
 ];
 
 export function getPreset(id: string) {

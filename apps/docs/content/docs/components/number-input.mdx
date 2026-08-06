@@ -1,0 +1,26 @@
+---
+title: Number Input
+description: Numeric input with increment/decrement controls and min/max clamping.
+---
+
+# Number Input
+
+A controlled numeric field with plus/minus buttons and optional min, max, and step constraints.
+
+## Installation
+
+```bash
+npx nasiui add number-input
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { NumberInput } from "@/components/ui/number-input";
+
+export function Demo() {
+  return <NumberInput defaultValue={1} min={0} max={10} step={1} />;
+}
+```

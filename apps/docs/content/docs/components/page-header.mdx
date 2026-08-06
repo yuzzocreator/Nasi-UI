@@ -1,0 +1,32 @@
+---
+title: Page Header
+description: Page title block with breadcrumbs, description, and action buttons.
+---
+
+# Page Header
+
+Standard page header for dashboards and admin views with breadcrumbs and action slots.
+
+## Installation
+
+```bash
+npx nasiui add page-header breadcrumb
+```
+
+## Usage
+
+```tsx
+import { PageHeader } from "@/components/ui/page-header";
+import { Button } from "@/components/ui/button";
+
+export function Demo() {
+  return (
+    <PageHeader
+      title="Settings"
+      description="Manage your account preferences."
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Settings" }]}
+      actions={<Button size="sm">Save</Button>}
+    />
+  );
+}
+```

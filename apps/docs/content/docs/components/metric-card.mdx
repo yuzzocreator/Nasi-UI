@@ -1,0 +1,33 @@
+---
+title: Metric Card
+description: KPI metric card with value, trend indicator, and optional icon.
+---
+
+# Metric Card
+
+Compact dashboard stat card for revenue, users, conversion, and other KPIs.
+
+## Installation
+
+```bash
+npx nasiui add metric-card
+```
+
+## Usage
+
+```tsx
+import { MetricCard } from "@/components/ui/metric-card";
+import { Users } from "lucide-react";
+
+export function Demo() {
+  return (
+    <MetricCard
+      label="Active users"
+      value="1,204"
+      change="+12%"
+      trend="up"
+      icon={<Users className="h-4 w-4 text-muted-foreground" />}
+    />
+  );
+}
+```
