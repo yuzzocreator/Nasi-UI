@@ -94,20 +94,21 @@ pnpm install
 pnpm dev
 ```
 
-| Command               | Description                 |
-| --------------------- | --------------------------- |
-| `pnpm dev`            | Start all apps in parallel  |
-| `pnpm dev:website`    | Marketing site (port 3000)  |
-| `pnpm dev:docs`       | Documentation (port 3001)   |
-| `pnpm dev:playground` | Playground (port 3002)      |
-| `pnpm dev:registry`   | Registry API (port 3003)    |
-| `pnpm build`          | Build all packages and apps |
-| `pnpm test`           | Run unit + CLI smoke tests  |
+| Command               | Description                       |
+| --------------------- | --------------------------------- |
+| `pnpm dev`            | Start all apps in parallel        |
+| `pnpm dev:website`    | Marketing site (port 3000)        |
+| `pnpm dev:docs`       | Documentation (port 3001)         |
+| `pnpm dev:playground` | Playground (port 3002)            |
+| `pnpm dev:registry`   | Registry API (port 3003)          |
+| `pnpm build`          | Build all packages and apps       |
+| `pnpm test`           | Run unit + CLI smoke tests        |
 | `pnpm test:e2e`       | Playwright smoke (website + docs) |
-| `pnpm typecheck`      | Type-check the monorepo     |
-| `pnpm cli`            | Run the NasiUI CLI locally  |
+| `pnpm typecheck`      | Type-check the monorepo           |
+| `pnpm cli`            | Run the NasiUI CLI locally        |
 
-Production readiness status: see [PRODUCTION.md](./PRODUCTION.md). Releases use [Changesets](./.changeset).
+Production readiness status: see [PRODUCTION.md](./PRODUCTION.md).  
+Publishing to npm: see [PUBLISH.md](./PUBLISH.md). Releases use [Changesets](./.changeset).
 
 ## Registry
 

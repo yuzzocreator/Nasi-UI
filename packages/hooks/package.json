@@ -7,7 +7,7 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "https://github.com/nasiui/nasiui.git",
+    "url": "https://github.com/yuzzocreator/Nasi-UI.git",
     "directory": "packages/hooks"
   },
   "publishConfig": {
@@ -44,5 +44,9 @@
     "tsup": "^8.4.0",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"
+  },
+  "homepage": "https://github.com/yuzzocreator/Nasi-UI",
+  "bugs": {
+    "url": "https://github.com/yuzzocreator/Nasi-UI/issues"
   }
 }

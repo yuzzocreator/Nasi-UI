@@ -21,25 +21,28 @@ Not production yet. This checklist tracks the path to **v1.0**.
 - [x] `publishConfig.access = public` on publishable packages
 - [x] Repository metadata on core packages
 - [x] Changesets release workflow (`.github/workflows/release.yml`)
-- [ ] npm org `@nasiui` created and packages published (`NPM_TOKEN` secret required)
-- [ ] `npx nasiui` works for external users
+- [ ] npm org `@nasiui` created and packages published (`NPM_TOKEN` secret required) — see [PUBLISH.md](./PUBLISH.md)
+- [ ] `npx @nasiui/cli` works for external users
 - [ ] Provenance / npm OIDC publishing
+- [x] Publish dry-run script (`pnpm publish:dry-run`)
 
 ### Quality
 
 - [x] Unit tests for many stable primitives and blocks
-- [x] Axe a11y smoke tests for Button, Input, Banner, InlineError
+- [x] Axe a11y smoke tests for core + common components
 - [ ] Component unit tests for **all** `stable` components
 - [ ] Full accessibility audits (WCAG 2.1 AA)
 - [ ] Visual regression tests (optional)
 - [x] Semver policy documented (see below)
+- [x] CLI path traversal guards for file writes (`assertPathWithinCwd`)
 
 ### Product
 
 - [ ] 150+ implemented + documented components
 - [ ] Full docs depth (props tables, live previews)
 - [ ] Hosted website / docs / registry on production domains
-- [ ] Security review of CLI file writes and registry fetch
+- [x] Initial CLI write-path security hardening (traversal blocked)
+- [ ] Broader security review of registry fetch + template sources
 
 ## Semver policy
 

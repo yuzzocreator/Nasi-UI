@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nasiui/nasiui.git",
+    "url": "https://github.com/yuzzocreator/Nasi-UI.git",
     "directory": "packages/cli"
   },
   "publishConfig": {
@@ -46,5 +46,9 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "homepage": "https://github.com/yuzzocreator/Nasi-UI",
+  "bugs": {
+    "url": "https://github.com/yuzzocreator/Nasi-UI/issues"
   }
 }

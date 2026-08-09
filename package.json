@@ -28,7 +28,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "changeset publish",
-    "check:bundle": "node scripts/check-bundle-size.mjs"
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "publish:dry-run": "node scripts/publish-dry-run.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.28.1",

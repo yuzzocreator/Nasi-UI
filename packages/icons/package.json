@@ -7,7 +7,7 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "https://github.com/nasiui/nasiui.git",
+    "url": "https://github.com/yuzzocreator/Nasi-UI.git",
     "directory": "packages/icons"
   },
   "publishConfig": {
@@ -43,5 +43,9 @@
     "rimraf": "^6.0.1",
     "tsup": "^8.4.0",
     "typescript": "^5.8.2"
+  },
+  "homepage": "https://github.com/yuzzocreator/Nasi-UI",
+  "bugs": {
+    "url": "https://github.com/yuzzocreator/Nasi-UI/issues"
   }
 }
