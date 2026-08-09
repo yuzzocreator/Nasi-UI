@@ -37,6 +37,7 @@ The initial release establishes the core platform:
 - GitHub Actions CI for build, typecheck, tests, format check, bundle budgets, and E2E smoke
 - Vitest suites for `@nasiui/utils`, `@nasiui/ui`, `@nasiui/hooks`, `@nasiui/cli` (including CLI smoke + axe a11y)
 - Playwright smoke tests for website + docs
+- CLI path traversal guards for component install writes
 - Publish metadata (`publishConfig`, repository) on core packages
 - Changesets + Release workflow for versioning/publishing
 - Tracking checklist in [PRODUCTION.md](./PRODUCTION.md)

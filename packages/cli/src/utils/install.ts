@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { ComponentsConfig } from './config.js'
 import { logger } from './logger.js'
+import { assertPathWithinCwd, assertSafeRelativePath } from './paths.js'
 import type { RegistryItem } from './registry.js'
 import { resolveTargetPath } from './registry.js'
 import { getTransformedTemplate } from './transform.js'
@@ -13,8 +14,8 @@ export async function writeRegistryItem(
   config: ComponentsConfig,
   options: { overwrite?: boolean } = {},
 ): Promise<{ path: string; created: boolean }> {
-  const relativePath = resolveTargetPath(item.target, config)
-  const absolutePath = join(cwd, relativePath)
+  const relativePath = assertSafeRelativePath(resolveTargetPath(item.target, config))
+  const absolutePath = assertPathWithinCwd(cwd, join(cwd, relativePath))
   const exists = existsSync(absolutePath)
 
   if (exists && !options.overwrite) {
@@ -35,8 +36,8 @@ export async function readLocalComponent(
   item: RegistryItem,
   config: ComponentsConfig,
 ): Promise<string | null> {
-  const relativePath = resolveTargetPath(item.target, config)
-  const absolutePath = join(cwd, relativePath)
+  const relativePath = assertSafeRelativePath(resolveTargetPath(item.target, config))
+  const absolutePath = assertPathWithinCwd(cwd, join(cwd, relativePath))
 
   if (!existsSync(absolutePath)) return null
 
