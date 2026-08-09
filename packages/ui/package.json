@@ -1,6 +1,6 @@
 {
   "name": "@nasiui/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NasiUI component library — shadcn-style React components",
   "license": "MIT",
   "type": "module",

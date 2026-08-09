@@ -1,6 +1,6 @@
 {
   "name": "@nasiui/hooks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reusable React hooks for NasiUI",
   "license": "MIT",
   "type": "module",
